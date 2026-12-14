@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>江湖夢華錄</title>
+<title>江湖夢華錄：金古武俠穿越文字冒險（群俠演義・終極史詩版・修正版）</title>
 <style>
   :root {
     --bg-primary: #110f0d;
@@ -483,6 +483,7 @@
       <span class="tag" id="realm-display">初窺門徑</span>
       <span class="tag" id="rank-display">江湖無名</span>
       <span class="tag" id="autosave-display" style="border-color:#3c7a68;color:#8fd3bc;">自動存檔：已啟用</span>
+      <button type="button" class="btn-small" onclick="forceReloadLatestVersion()">檢查更新</button>
       <button type="button" class="btn-small" onclick="resetGame()">重入輪迴</button>
     </div>
   </div>
@@ -579,10 +580,16 @@ window.addEventListener("unhandledrejection", function(e) {
 });
 
 window.addEventListener("error", function(e) {
+  var msg = (e && e.message) ? String(e.message) : "";
+  var lineno = (e && e.lineno) ? String(e.lineno) : "";
+  // 若只是跨源或 WebKit 外部/主畫面快取報的空 "Script error." 且遊戲已正常渲染，不以紅框阻擋操作
+  if ((!msg || msg === "Script error.") && !lineno && window.__wuxiaBooted) {
+    return;
+  }
   var b = document.getElementById("runtime-err-banner");
   if (b) {
     b.style.display = "block";
-    b.textContent = "腳本錯誤：" + (e.message || "") + " (" + (e.lineno || "") + ")";
+    b.textContent = "腳本提示：" + (msg || "未知錯誤") + (lineno ? " (行號 " + lineno + ")" : "");
   }
 });
 
@@ -1035,10 +1042,23 @@ const QUEST_TEMPLATES = [
 let state = null;
 const WUXIA_SAVE_KEY = "jianghu_menghualu_autosave_v7";
 const WUXIA_LEGACY_KEY = "jianghu_menghualu_legacy_v1";
+const WUXIA_APP_VERSION = "v9.1-2026-12";
+const WUXIA_VER_KEY = "jianghu_menghualu_seen_ver_v1";
+
+function checkAndNotifyAppUpdate() {
+  try {
+    const prevVer = readStorageSafe(WUXIA_VER_KEY);
+    writeStorageSafe(WUXIA_VER_KEY, WUXIA_APP_VERSION);
+    if (prevVer && prevVer !== WUXIA_APP_VERSION && typeof addLog === "function" && state) {
+      addLog(`偵測到江湖卷宗已更新至 <span class="log-highlight">${WUXIA_APP_VERSION}</span>（前版：${prevVer}），你的俠客存檔已完整保留。`, "版本更新");
+    }
+  } catch (e) {}
+}
+
 
 function loadWuxiaLegacy() {
   try {
-    const raw = localStorage.getItem(WUXIA_LEGACY_KEY);
+    const raw = readStorageSafe(WUXIA_LEGACY_KEY);
     if (!raw) return { reincarnations: 0, totalHistory: 0 };
     const p = JSON.parse(raw);
     return {
@@ -1057,7 +1077,7 @@ function saveWuxiaLegacy(histCount) {
       reincarnations: Math.min(20, prev.reincarnations + 1),
       totalHistory: prev.totalHistory + Math.max(0, Number(histCount) || 0)
     };
-    localStorage.setItem(WUXIA_LEGACY_KEY, JSON.stringify(payload));
+    writeStorageSafe(WUXIA_LEGACY_KEY, JSON.stringify(payload));
   } catch (err) {}
 }
 
@@ -1080,19 +1100,69 @@ function updateSaveIndicator(label) {
   el.innerText = `${label}・${timeStr}`;
 }
 
+window.__wuxiaMemorySave = window.__wuxiaMemorySave || null;
+
+function readStorageSafe(key) {
+  try {
+    const v = window.localStorage.getItem(key);
+    if (v) return v;
+  } catch (e) {}
+  try {
+    if (window.name && window.name.indexOf("WUXIA_WN::") === 0) {
+      const wnObj = JSON.parse(window.name.slice(10));
+      if (wnObj && wnObj[key]) return wnObj[key];
+    }
+  } catch (e) {}
+  return null;
+}
+
+function writeStorageSafe(key, valStr) {
+  let savedAny = false;
+  try {
+    window.localStorage.setItem(key, valStr);
+    savedAny = true;
+  } catch (e) {}
+  try {
+    let wnObj = {};
+    if (window.name && window.name.indexOf("WUXIA_WN::") === 0) {
+      wnObj = JSON.parse(window.name.slice(10)) || {};
+    }
+    wnObj[key] = valStr;
+    const serialized = "WUXIA_WN::" + JSON.stringify(wnObj);
+    if (serialized.length < 1800000) {
+      window.name = serialized;
+      savedAny = true;
+    }
+  } catch (e) {}
+  return savedAny;
+}
+
+function removeStorageSafe(key) {
+  try { window.localStorage.removeItem(key); } catch (e) {}
+  try {
+    if (window.name && window.name.indexOf("WUXIA_WN::") === 0) {
+      const wnObj = JSON.parse(window.name.slice(10)) || {};
+      delete wnObj[key];
+      window.name = "WUXIA_WN::" + JSON.stringify(wnObj);
+    }
+  } catch (e) {}
+}
+
 function saveWuxiaState(reason = "自動存檔") {
   if (!state) return;
   try {
     const logEl = document.getElementById("story-log");
     const payload = {
-      version: 1,
+      version: 2,
       savedAt: Date.now(),
       reason,
       state,
-      logHtml: logEl ? logEl.innerHTML.slice(-24000) : ""
+      logHtml: logEl ? logEl.innerHTML.slice(-14000) : ""
     };
-    localStorage.setItem(WUXIA_SAVE_KEY, JSON.stringify(payload));
-    updateSaveIndicator(reason);
+    const serialized = JSON.stringify(payload);
+    window.__wuxiaMemorySave = serialized;
+    const ok = writeStorageSafe(WUXIA_SAVE_KEY, serialized);
+    updateSaveIndicator(ok ? reason : `${reason}(暫存)`);
   } catch (err) {
     console.warn("武俠進度自動存檔失敗：", err);
   }
@@ -1100,7 +1170,7 @@ function saveWuxiaState(reason = "自動存檔") {
 
 function loadWuxiaState() {
   try {
-    const raw = localStorage.getItem(WUXIA_SAVE_KEY);
+    const raw = readStorageSafe(WUXIA_SAVE_KEY) || window.__wuxiaMemorySave;
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed || !parsed.state || typeof parsed.state !== "object") return null;
@@ -1154,7 +1224,8 @@ function loadWuxiaState() {
 
 function clearWuxiaSave() {
   try {
-    localStorage.removeItem(WUXIA_SAVE_KEY);
+    window.__wuxiaMemorySave = null;
+    removeStorageSafe(WUXIA_SAVE_KEY);
     const el = document.getElementById("autosave-display");
     if (el) el.innerText = "自動存檔：已清除";
   } catch (err) {
@@ -1405,6 +1476,22 @@ function executeResetGame() {
 }
 
 window.resetGame = resetGame;
+function forceReloadLatestVersion() {
+  try {
+    if (state) saveWuxiaState("更新前存檔");
+  } catch (e) {}
+  try {
+    const url = new URL(window.location.href);
+    if (url.protocol === "http:" || url.protocol === "https:") {
+      url.searchParams.set("_v", Date.now().toString());
+      window.location.replace(url.toString());
+      return;
+    }
+  } catch (e) {}
+  window.location.reload();
+}
+window.forceReloadLatestVersion = forceReloadLatestVersion;
+
 window.advanceReincarnateConfirm = advanceReincarnateConfirm;
 window.cancelReincarnateConfirm = cancelReincarnateConfirm;
 window.executeResetGame = executeResetGame;
@@ -2641,11 +2728,13 @@ document.addEventListener("visibilitychange", () => {
 
     updateUI();
     renderMainActions();
+    checkAndNotifyAppUpdate();
     addLog(`已自動接續先前江湖進度（<strong>${state.name}</strong>・第 ${Math.floor((state.turn - 1) / 4) + 1} 年）。`, "自動存檔");
     updateSaveIndicator("已載入存檔");
   } else {
     initCreationUI();
   }
+  window.__wuxiaBooted = true;
 })();
 
 document.addEventListener("DOMContentLoaded", function() {
