@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>江湖夢華錄：金古武俠穿越文字冒險（群俠演義・終極史詩版・修正版）</title>
+<title>武林逸史</title>
 <style>
   :root {
     --bg-primary: #110f0d;
@@ -432,11 +432,12 @@
 
 <div class="modal-overlay" id="creation-modal">
   <div class="modal-box">
-    <h2 style="color: var(--accent-gold); text-align: center; margin-bottom: 6px; letter-spacing: 2px;">時空裂隙・金古群俠演義（終極史詩版）</h2>
-    <p style="color: var(--text-muted); font-size: 0.87rem; text-align: center; margin-bottom: 15px;">
-      21 位金古經典名宿試煉、24 幕長篇小說劇情與跨章節連鎖宿命、心法流派加成與江湖名望榜。<br>
-      每一場抉擇都將牽動武林大勢，甚至開啟隱藏的「宿命續章」與「武林榜」殊榮！
-    </p>
+    <h2 style="color: var(--accent-gold); text-align: center; margin-bottom: 10px; letter-spacing: 3px;">武林逸史</h2>
+    <div id="transmigration-story-box" style="background: #15120f; border: 1px solid #4a3f35; border-left: 3px solid var(--accent-gold); border-radius: 5px; padding: 12px 14px; margin-bottom: 16px; font-size: 0.9rem; color: #dfd6c7; line-height: 1.75;">
+      <div style="color: var(--accent-gold); font-weight: bold; margin-bottom: 4px;">穿越前夕・古卷異變</div>
+      <p style="margin-bottom: 6px;">深夜古籍室中，你指尖剛觸及泛黃殘卷，墨字便化作星火流轉。窗外雷霆炸響，書架上的刀劍譜冊與江湖傳奇竟在眼前交錯重疊，一道幽邃裂隙自卷中展開。</p>
+      <p style="margin: 0; color: #c8beae;">來不及抽身，你已被捲入這片刀光劍影、俠骨柔情交織的武林天地。群雄並起、名宿隱世，你將以何等姿態踏入這段逸史？</p>
+    </div>
 
     <div class="form-group">
       <label>一、立下你的江湖名號</label>
@@ -447,7 +448,7 @@
     </div>
 
     <div class="form-group">
-      <label>二、選擇穿越身世（決定初始天賦、起手武學與特色）</label>
+      <label>二、選擇穿越身世</label>
       <div class="origin-cards" id="origin-list">
         <div class="origin-card selected" data-origin="scholar"><h4>落魄書生</h4><p>現代文史研究者穿越，博聞強記，熟知小說劇情。</p><p style="color:#c9a050;margin-top:4px;">起手：【全真劍法】+【基本內功】</p></div>
         <div class="origin-card" data-origin="orphan"><h4>市井孤兒</h4><p>自幼在酒肆街頭打滾，機靈滑頭，常有意外之財。</p><p style="color:#c9a050;margin-top:4px;">起手：【羅漢拳】+【基本內功】</p></div>
@@ -457,7 +458,7 @@
     </div>
 
     <div class="form-group">
-      <label>三、初始天賦分配（剩餘點數：<span id="points-left" style="color:#5cb85c;font-weight:bold;">6</span>）</label>
+      <label>三、天賦分配（剩餘點數：<span id="points-left" style="color:#5cb85c;font-weight:bold;">6</span>）</label>
       <div class="stat-grid" id="alloc-stats">
         <div class="stat-item" style="align-items:center;"><span>臂力：<strong>10</strong></span><div><button type="button" class="btn-small" onclick="adjustStat('str', -1)">-</button><button type="button" class="btn-small" onclick="adjustStat('str', 1)">+</button></div></div>
         <div class="stat-item" style="align-items:center;"><span>身法：<strong>10</strong></span><div><button type="button" class="btn-small" onclick="adjustStat('agi', -1)">-</button><button type="button" class="btn-small" onclick="adjustStat('agi', 1)">+</button></div></div>
@@ -1042,7 +1043,7 @@ const QUEST_TEMPLATES = [
 let state = null;
 const WUXIA_SAVE_KEY = "jianghu_menghualu_autosave_v7";
 const WUXIA_LEGACY_KEY = "jianghu_menghualu_legacy_v1";
-const WUXIA_APP_VERSION = "v9.1-2026-12";
+const WUXIA_APP_VERSION = "v11.0-wulin-yishi";
 const WUXIA_VER_KEY = "jianghu_menghualu_seen_ver_v1";
 
 function checkAndNotifyAppUpdate() {
@@ -1271,7 +1272,7 @@ function selectOriginCard(originId) {
   const chosen = ORIGINS.find(o => o.id === originId);
   const statusBar = document.getElementById("init-status-bar");
   if (statusBar && chosen) {
-    statusBar.textContent = `已選擇穿越身世：${chosen.name}（可直接點選切換，無需先分配點數）`;
+    statusBar.textContent = `目前身世：${chosen.name}`;
   }
 }
 window.selectOriginCard = selectOriginCard;
@@ -1312,7 +1313,7 @@ function initCreationUI() {
   const statusBar = document.getElementById("init-status-bar");
   const chosen = ORIGINS.find(o => o.id === selectedOrigin) || ORIGINS[0];
   if (statusBar) {
-    statusBar.textContent = `創角介面已就緒・目前身世：${chosen ? chosen.name : ""}（可直接點選切換，無需先分配點數）`;
+    statusBar.textContent = `目前身世：${chosen ? chosen.name : ""}`;
   }
   renderOriginCards();
 
@@ -1412,7 +1413,7 @@ function startGame() {
     state.exp += bonusExp;
     legacyMsg = `<br><span class="log-chain">【輪迴印記・第 ${leg.reincarnations} 世】</span>前世記憶隱隱浮現，你懷揣額外 <span class="log-highlight">${bonusMoney} 兩</span> 盤纏與 <span class="log-highlight">${bonusExp} 點</span> 感悟再踏江湖！`;
   }
-  addLog(`時空交錯，你以【${origin.name}】之身降臨於金庸與古龍交匯的浩瀚江湖。你運轉起手心法<span class="log-highlight">【${origin.neigong}】</span>，手持<span class="log-highlight">${state.weapon}</span>，一段改寫群俠宿命的傳奇就此揭開序幕！${legacyMsg}`, "初入紅塵");
+  addLog(`古卷星火散盡，你正式踏入這片武林世界，化身為【${origin.name}】${state.name}。四周山河壯闊、群雄暗湧，你運轉<span class="log-highlight">【${origin.neigong}】</span>，佩<span class="log-highlight">${state.weapon}</span>，從此在武林逸史中寫下自己的篇章！${legacyMsg}`, "穿越武林・初入江湖");
   updateUI();
   renderMainActions();
   saveWuxiaState("開局存檔");
@@ -1469,7 +1470,7 @@ function executeResetGame() {
   const leg = loadWuxiaLegacy();
   const statusBar = document.getElementById("init-status-bar");
   if (statusBar && leg.reincarnations > 0) {
-    statusBar.textContent = `輪迴印記已凝聚（第 ${leg.reincarnations} 世輪迴・累計改寫歷史 ${leg.totalHistory} 件）— 開局將獲贈前世微幅盤纏與感悟！`;
+    statusBar.textContent = `輪迴印記已凝聚（第 ${leg.reincarnations} 世輪迴・累計改寫歷史 ${leg.totalHistory} 件 世輪迴）`;
   }
   const creationModal = document.getElementById("creation-modal");
   if (creationModal) creationModal.style.display = "flex";
@@ -1759,7 +1760,7 @@ function checkInnerWoundStatus() {
   if (hasCurse && !hasCure) {
     if (!state.innerWound) {
       state.innerWound = true;
-      addLog(`<span class="log-danger">【真氣反噬警告】你修煉了霸道武學卻無至陽或佛門高深心法調和，體內隱患發作（戰力暫減 15%，習得《易筋經》《九陽神功》《神照經》或《冰心訣》可根除）！</span>`);
+      addLog(`<span class="log-danger">【真氣反噬警告】你修煉了霸道武學卻無至陽或佛門高深心法調和，體內隱患發作！</span>`);
     }
   } else if (state.innerWound && hasCure) {
     state.innerWound = false;
@@ -1816,7 +1817,7 @@ function renderMainActions() {
   const btnTrain = document.createElement("button");
   btnTrain.type = "button";
   btnTrain.className = "btn-primary";
-  btnTrain.innerText = "🧘 閉關苦修（提升修為與武學熟練度）";
+  btnTrain.innerText = "🧘 閉關苦修";
   btnTrain.onclick = () => {
     const rumour = getSeasonRumour(state.turn);
     const ngObj = MARTIAL_ARTS[state.activeNeigong];
@@ -1843,7 +1844,7 @@ function renderMainActions() {
 
   const btnWander = document.createElement("button");
   btnWander.type = "button";
-  btnWander.innerText = "🏔️ 遊歷江湖（奇遇名宿／秘境／劇情）";
+  btnWander.innerText = "🏔️ 遊歷江湖";
   btnWander.onclick = () => {
     const roll = Math.random();
     if (roll < 0.45) {
@@ -1896,7 +1897,7 @@ function renderMainActions() {
   const btnQuest = document.createElement("button");
   btnQuest.type = "button";
   btnQuest.className = "btn-quest";
-  btnQuest.innerText = "📜 江湖任務（接取委託／結算已完成任務）";
+  btnQuest.innerText = "📜 江湖任務";
   btnQuest.onclick = () => {
     const active = state.quests.filter(q => !q.done);
     if (active.length > 0) {
@@ -1935,7 +1936,7 @@ function renderMainActions() {
 
   const btnSect = document.createElement("button");
   btnSect.type = "button";
-  btnSect.innerText = state.sectId ? "🏯 門派修習（向本門師長請益）" : "⛩️ 拜師入宗（投靠名門大派）";
+  btnSect.innerText = state.sectId ? "🏯 門派修習" : "⛩️ 拜師入宗";
   btnSect.onclick = () => {
     if (!state.sectId) {
       const s = SECTS[Math.floor(Math.random() * SECTS.length)];
@@ -1993,7 +1994,7 @@ function renderMainActions() {
 
   const btnRest = document.createElement("button");
   btnRest.type = "button";
-  btnRest.innerText = "🍵 客棧調息／療傷（恢復氣血內力，花費5兩）";
+  btnRest.innerText = "🍵 客棧調息";
   btnRest.onclick = () => {
     if (state.money >= 5) {
       state.money -= 5;
@@ -2114,6 +2115,275 @@ const CHAIN_EVENTS = [
 ];
 
 const STORY_EVENTS = [
+  {
+    id: "gulong_feidao_pavilion",
+    title: "【小李飛刀】百曉生兵器譜・飛刀與雙環之謎",
+    desc: "江湖兵器譜重排風波再起！百曉生在洛陽茶樓與武林群豪論劍，李尋歡咳嗽著坐在角落，眼前擺著一壺烈酒與一尊未刻完的木偶。突然，金錢幫高手闖入茶樓，欲逼迫百曉生改寫榜單！",
+    choices: [
+      {
+        text: "挺身護住百曉生，與李尋歡聯手擊退金錢幫眾！",
+        reqPower: 145,
+        onSuccess: () => {
+          state.fame += 65;
+          state.karma += 30;
+          addLog(`<span class="log-success">你長劍出鞘，劍氣如虹逼退金錢幫前鋒，李尋歡隨後一刀定乾坤，刀光未出已震懾全場！</span>`);
+          learnMartialArt("靈犀一指", "你在茶樓論武中悟得借力夾鋒之妙：");
+          addCompanion("李尋歡", "小李探花", "刀法通神，重情重義", 28);
+          recordHistory("【兵器譜風波】你與李尋歡聯手擊退金錢幫，兵器譜之名震動江湖！");
+        },
+        onFail: () => {
+          state.hp = Math.max(10, state.hp - 35);
+          gainExp(40);
+          addLog(`金錢幫人多勢眾，你激戰後略受輕傷，卻也摸清其幫規套路（修為+40）。`);
+        }
+      },
+      {
+        text: "與李尋歡共飲烈酒，聽他細說江湖恩怨",
+        reqStat: { int: 13 },
+        onSuccess: () => {
+          gainExp(65);
+          state.stats.int += 1;
+          addLog(`酒過三巡，李尋歡談及刀中無情卻心懷慈悲之理，你豁然開朗（悟性+1，修為+65）。`);
+        },
+        onFail: () => {
+          gainExp(35);
+          addLog(`你靜聽眾人爭辯兵器譜排位，對江湖人心又多了一層體悟（修為+35）。`);
+        }
+      }
+    ]
+  },
+  {
+    id: "wudang_taiji_dawn",
+    title: "【倚天屠龍】武當晨鐘・張三豐悟道與宵小夜襲",
+    desc: "武當山晨鐘初響，雲霧繚繞。張三豐正於真武殿前演練拳劍，忽聞山道傳來急促鐘聲——竟是數名蒙面高手趁夜潛入，意圖盜取武當鎮山心法！",
+    choices: [
+      {
+        text: "馳援山道截殺蒙面高手，向張三豐請教太極圓轉之理",
+        reqPower: 165,
+        onSuccess: () => {
+          state.fame += 70;
+          state.karma += 35;
+          addLog(`<span class="log-success">你以身法搶佔山道要衝，將宵小一一擊退。張三豐含笑點撥你以柔克剛、借力打力之精髓！</span>`);
+          learnMartialArt("太極拳劍", "張三豐見你心境澄明，親自示範太極圓轉之妙：");
+          recordHistory("【武當護道】你助武當擊退夜襲宵小，得張三豐當面指點太極真意！");
+        },
+        onFail: () => {
+          state.hp = Math.max(10, state.hp - 35);
+          gainExp(45);
+          addLog(`蒙面人招式狠辣，你雖未能全數留下，卻在激戰中體會到武當守禦之深（修為+45）。`);
+        }
+      },
+      {
+        text: "靜立殿外觀摩張三豐演拳，體悟動靜相兼",
+        onSuccess: () => {
+          gainExp(60);
+          state.stats.con += 1;
+          addLog(`你凝神觀摩張三豐一招一式，氣息隨之沉穩綿長（根骨+1，修為+60）。`);
+        }
+      }
+    ]
+  },
+  {
+    id: "chuliuxiang_desert_oasis",
+    title: "【楚留香傳奇】大漠孤煙・石觀音與神水宮秘卷",
+    desc: "黃沙漫天的大漠綠洲中，楚留香搖著摺扇立於駝鈴聲裡，神色卻難得凝重。傳聞石觀音的眼線已布滿綠洲四周，而一份關乎神水宮秘辛的卷軸正落在你與楚留香手中。",
+    choices: [
+      {
+        text: "與楚留香聯手布陣，智取秘卷並全身而退",
+        reqStat: { agi: 14 },
+        onSuccess: () => {
+          state.fame += 60;
+          state.money += 85;
+          addLog(`<span class="log-success">你與楚留香身法相合，如夜風掠過沙丘，在石觀音察覺前順利帶出秘卷與一批大漠珍寶！</span>`);
+          learnMartialArt("踏月留香", "楚留香讚你輕功身法機變無雙，傳你踏月留香之訣：");
+          addCompanion("楚留香", "盜帥", "輕功絕倫，機智風流", 26);
+          recordHistory("【大漠奇行】你與楚留香聯手脫身大漠，盜帥之名再添一樁傳奇！");
+        },
+        onFail: () => {
+          state.hp = Math.max(10, state.hp - 30);
+          gainExp(40);
+          addLog(`沙暴突至，你與楚留香匆忙撤離綠洲，雖未盡得寶物卻保住性命（修為+40）。`);
+        }
+      },
+      {
+        text: "深入沙丘古蹟查探石觀音留下的機關線索",
+        reqStat: { int: 14 },
+        onSuccess: () => {
+          gainExp(70);
+          state.stats.luk += 1;
+          addLog(`你在古蹟壁畫中發現前人留下的奇門暗記，福緣與見識皆有所增（福緣+1，修為+70）。`);
+        },
+        onFail: () => {
+          gainExp(35);
+          addLog(`古蹟流沙暗藏機關，你小心退回，仍從殘碑中得些啟發（修為+35）。`);
+        }
+      }
+    ]
+  },
+  {
+    id: "xiaoyao_cliff_scroll",
+    title: "【天龍八部】無量玉璧・琅嬛福地與武學秘辛",
+    desc: "山谷深處瀑布轟鳴，玉璧之上光影流轉。你偶然踏入一處清幽秘境，石壁與玉洞之間似乎藏著逍遙派與前輩高人留下的武學線索，四周卻暗藏守衛與機關。",
+    choices: [
+      {
+        text: "破除石室機關，研習玉洞中所藏神功秘笈",
+        reqPower: 150,
+        onSuccess: () => {
+          state.fame += 65;
+          addLog(`<span class="log-success">你沉著破解石門機關，走入玉洞深處，細細參悟壁上心法口訣，真氣流轉頓覺海闊天空！</span>`);
+          learnMartialArt("小無相功", "你在玉洞石壁中領悟不著形相、催動萬法之理：");
+          recordHistory("【玉洞奇遇】你深入秘境參悟前人神功，武學根基再上一層樓！");
+        },
+        onFail: () => {
+          state.mp = Math.max(10, state.mp - 35);
+          gainExp(45);
+          addLog(`石室氣勁紊亂，你運功穩住心神後退回，仍有所獲（修為+45）。`);
+        }
+      },
+      {
+        text: "細讀石壁注解，梳理各派招式破綻",
+        reqStat: { int: 13 },
+        onSuccess: () => {
+          gainExp(65);
+          state.stats.int += 1;
+          addLog(`你將玉壁所載招式變化逐一推演，對武學理路更為通透（悟性+1，修為+65）。`);
+        },
+        onFail: () => {
+          gainExp(35);
+          addLog(`字跡斑駁難辨，你花費半日推敲，亦有所得（修為+35）。`);
+        }
+      }
+    ]
+  },
+  {
+    id: "wanmei_snow_sword",
+    title: "【陸小鳳傳奇】萬梅山莊・雪中寒梅與西門吹雪",
+    desc: "萬梅山莊寒梅傲雪，西門吹雪立於梅林深處，白衣勝雪，手中長劍尚未出鞘，空氣中卻已凝結出一股無形劍意。遠處似有江湖劍客前來下帖挑戰。",
+    choices: [
+      {
+        text: "在梅林中向西門吹雪請教劍道誠意與殺意",
+        reqPower: 180,
+        onSuccess: () => {
+          state.fame += 75;
+          addLog(`<span class="log-success">寒梅飄落之際，你與西門吹雪交手數招，體會到一劍西來、專注純粹的劍道境界！</span>`);
+          learnMartialArt("劍神一笑", "西門吹雪見你劍心通明，點撥劍道至誠之境：");
+          equipWeapon("秋水無痕劍");
+          recordHistory("【寒梅試劍】你於萬梅山莊領悟純粹劍意，名動江湖！");
+        },
+        onFail: () => {
+          state.hp = Math.max(10, state.hp - 40);
+          gainExp(50);
+          addLog(`西門吹雪劍氣森寒，你雖未佔上風，卻對劍道專注有了深刻體悟（修為+50）。`);
+        }
+      },
+      {
+        text: "靜賞雪梅，感悟無招無我之境",
+        onSuccess: () => {
+          gainExp(65);
+          state.stats.agi += 1;
+          addLog(`你在雪中漫步，身形隨風而動，輕功身法更見靈巧（身法+1，修為+65）。`);
+        }
+      }
+    ]
+  },
+  {
+    id: "huashan_cliff_feng",
+    title: "【笑傲江湖】思過崖後洞・風清揚的無招之劍",
+    desc: "華山思過崖峭壁風聲呼嘯，你無意間走入一處幽靜山洞，只見一位白髮老者正凝視石壁上的劍招刻痕，眼神深邃，彷彿看透世間一切招式變化。",
+    choices: [
+      {
+        text: "恭敬請教石壁劍招，領悟「破招」與「無招」之理",
+        reqStat: { int: 14 },
+        onSuccess: () => {
+          state.fame += 75;
+          state.karma += 25;
+          addLog(`<span class="log-success">老者見你虛心求道，隨手點出各派招式破綻，令你豁然開朗，劍意直逼無招之境！</span>`);
+          learnMartialArt("獨孤九劍", "思過崖前輩傳你料敵機先、專破天下武學之訣：");
+          recordHistory("【思過崖悟劍】你於思過崖得遇高人指點，劍道修為突飛猛進！");
+        },
+        onFail: () => {
+          gainExp(50);
+          addLog(`石壁劍招變幻莫測，你雖未能盡數領悟，卻已記下不少精妙劍理（修為+50）。`);
+        }
+      },
+      {
+        text: "於崖邊練劍調息，磨礪心志",
+        onSuccess: () => {
+          gainExp(60);
+          state.stats.str += 1;
+          addLog(`山風獵獵，你在崖邊揮劍千次，臂力與氣勁皆有所長（臂力+1，修為+60）。`);
+        }
+      }
+    ]
+  },
+  {
+    id: "yangguo_sword_grave",
+    title: "【神鵰俠侶】劍塚深處・重劍無鋒與神鵰長鳴",
+    desc: "深谷之中巨鵰盤旋，一座古樸劍塚靜立於青苔石階之上。石碑刻著獨孤求敗一生佩劍歷程，自利劍、紫薇軟劍到玄鐵重劍，每一行字都透著孤高與豪氣。",
+    choices: [
+      {
+        text: "試舉玄鐵重劍，感悟「重劍無鋒，大巧不工」",
+        reqStat: { str: 14 },
+        onSuccess: () => {
+          state.fame += 70;
+          addLog(`<span class="log-success">你雙臂運勁，竟能舞動沉重無比的玄鐵重劍，頓悟大巧不工、順刺逆擊皆有千鈞之力！</span>`);
+          learnMartialArt("玄鐵劍法", "你在劍塚前領悟重劍無鋒之至理：");
+          equipWeapon("玄鐵重劍");
+          recordHistory("【劍塚悟道】你於劍塚舞動重劍，悟得大巧不工之劍意！");
+        },
+        onFail: () => {
+          state.hp = Math.max(10, state.hp - 30);
+          gainExp(45);
+          addLog(`重劍沉重異常，你雙臂微麻，卻也體會到內力與臂力合一之要（修為+45）。`);
+        }
+      },
+      {
+        text: "在劍塚旁打坐調息，與巨鵰相伴片刻",
+        onSuccess: () => {
+          gainExp(60);
+          state.stats.con += 1;
+          addLog(`谷中靈氣充沛，你調息後氣血充盈，根骨更見紮實（根骨+1，修為+60）。`);
+        }
+      }
+    ]
+  },
+  {
+    id: "jianghu_bounty_inn",
+    title: "【江湖奇聞】風雨客棧・黑道密探與義士求援",
+    desc: "暴雨如注的夜晚，偏僻客棧內燈火搖曳。一名渾身是血的鏢師推門而入，聲稱押運的江湖密卷遭惡徒截奪，而客棧外已隱約響起急促腳步聲。",
+    choices: [
+      {
+        text: "仗義出手迎戰截殺惡徒，護住密卷與鏢師",
+        reqPower: 110,
+        onSuccess: () => {
+          state.karma += 30;
+          state.fame += 40;
+          state.money += 50;
+          addLog(`<span class="log-success">你拔劍守住客棧大門，將來犯惡徒一一擊退，鏢師感念大恩奉上謝禮與線索！</span>`);
+          gainExp(65);
+          recordHistory("【風雨護鏢】你於暴雨夜擊退惡徒，俠名傳遍附近州府！");
+        },
+        onFail: () => {
+          state.hp = Math.max(10, state.hp - 30);
+          gainExp(35);
+          addLog(`夜色暗黑且雨勢滂沱，你與惡徒激戰後護著鏢師撤離（氣血-30，修為+35）。`);
+        }
+      },
+      {
+        text: "趁亂查探密卷線索，權衡江湖勢力動向",
+        reqStat: { luk: 12 },
+        onSuccess: () => {
+          state.money += 65;
+          gainExp(55);
+          addLog(`你在混亂中覓得一份重要密報，換得一筆盤纏並摸清各方人馬底細（銀兩+65，修為+55）。`);
+        },
+        onFail: () => {
+          gainExp(30);
+          addLog(`客棧內人影幢幢，你謹慎行事，平安度過這一夜（修為+30）。`);
+        }
+      }
+    ]
+  },
   {
     id: "juxianzhuang",
     title: "【天龍八部】聚賢莊英雄宴",
