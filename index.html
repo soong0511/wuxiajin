@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>江湖夢華錄：金古武俠穿越文字冒險（群俠演義・終極史詩版・修正版）</title>
+<title>江湖夢華錄</title>
 <style>
   :root {
     --bg-primary: #110f0d;
@@ -1034,6 +1034,43 @@ const QUEST_TEMPLATES = [
 
 let state = null;
 const WUXIA_SAVE_KEY = "jianghu_menghualu_autosave_v7";
+const WUXIA_LEGACY_KEY = "jianghu_menghualu_legacy_v1";
+
+function loadWuxiaLegacy() {
+  try {
+    const raw = localStorage.getItem(WUXIA_LEGACY_KEY);
+    if (!raw) return { reincarnations: 0, totalHistory: 0 };
+    const p = JSON.parse(raw);
+    return {
+      reincarnations: Math.max(0, Number(p && p.reincarnations) || 0),
+      totalHistory: Math.max(0, Number(p && p.totalHistory) || 0)
+    };
+  } catch (err) {
+    return { reincarnations: 0, totalHistory: 0 };
+  }
+}
+
+function saveWuxiaLegacy(histCount) {
+  try {
+    const prev = loadWuxiaLegacy();
+    const payload = {
+      reincarnations: Math.min(20, prev.reincarnations + 1),
+      totalHistory: prev.totalHistory + Math.max(0, Number(histCount) || 0)
+    };
+    localStorage.setItem(WUXIA_LEGACY_KEY, JSON.stringify(payload));
+  } catch (err) {}
+}
+
+function getSeasonRumour(turn) {
+  const rumours = [
+    { text: "江湖風聲：洛陽城外似有武林密探出沒，遊歷奇遇與委託氣氛暗湧。", tag: "洛陽風聲", bonusType: "wander" },
+    { text: "江湖風聲：名宿高人近期多在山林古道現身論道，切磋悟性正當時。", tag: "名宿現世", bonusType: "train" },
+    { text: "江湖風聲：各派賞金與商旅委託增多，江湖中人奔走四方。", tag: "賞金湧現", bonusType: "quest" },
+    { text: "江湖風聲：寒梅盛開、萬物潛修，調息養氣與靜心參悟事半功倍。", tag: "靜氣凝神", bonusType: "rest" }
+  ];
+  return rumours[(Math.max(1, Number(turn) || 1) - 1) % rumours.length];
+}
+
 
 function updateSaveIndicator(label) {
   const el = document.getElementById("autosave-display");
@@ -1149,8 +1186,26 @@ function getJianghuRank() {
   return "初出茅廬";
 }
 
-function initCreationUI() {
-  const statusBar = document.getElementById("init-status-bar"); if (statusBar) statusBar.textContent = "創角介面已就緒（點選身世卡片可切換・JS已載入）";
+function selectOriginCard(originId) {
+  if (!Array.isArray(ORIGINS) || !ORIGINS.some(o => o.id === originId)) return;
+  selectedOrigin = originId;
+  const originContainer = document.getElementById("origin-list");
+  if (originContainer) {
+    originContainer.querySelectorAll(".origin-card").forEach(card => {
+      const match = card.getAttribute("data-origin") === originId;
+      card.classList.toggle("selected", match);
+      card.setAttribute("aria-pressed", match ? "true" : "false");
+    });
+  }
+  const chosen = ORIGINS.find(o => o.id === originId);
+  const statusBar = document.getElementById("init-status-bar");
+  if (statusBar && chosen) {
+    statusBar.textContent = `已選擇穿越身世：${chosen.name}（可直接點選切換，無需先分配點數）`;
+  }
+}
+window.selectOriginCard = selectOriginCard;
+
+function renderOriginCards() {
   const originContainer = document.getElementById("origin-list");
   if (!originContainer) return;
   if (!ORIGINS.some(o => o.id === selectedOrigin)) {
@@ -1159,15 +1214,36 @@ function initCreationUI() {
   originContainer.innerHTML = "";
   ORIGINS.forEach(o => {
     const div = document.createElement("div");
-    div.className = "origin-card" + (o.id === selectedOrigin ? " selected" : "");
+    const isSelected = o.id === selectedOrigin;
+    div.className = "origin-card" + (isSelected ? " selected" : "");
+    div.setAttribute("data-origin", o.id);
+    div.setAttribute("role", "button");
+    div.setAttribute("tabindex", "0");
+    div.setAttribute("aria-pressed", isSelected ? "true" : "false");
+    div.style.cursor = "pointer";
     div.innerHTML = `<h4>${o.name}</h4><p>${o.desc}</p><p style="color:#c9a050;margin-top:4px;">起手：【${o.art}】+【${o.neigong}】</p>`;
-    const selectOriginFn = () => {
-      selectedOrigin = o.id;
-      initCreationUI();
-    };
-    div.addEventListener("click", selectOriginFn);
+    div.addEventListener("click", function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      selectOriginCard(o.id);
+    });
+    div.addEventListener("keydown", function(e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        selectOriginCard(o.id);
+      }
+    });
     originContainer.appendChild(div);
   });
+}
+
+function initCreationUI() {
+  const statusBar = document.getElementById("init-status-bar");
+  const chosen = ORIGINS.find(o => o.id === selectedOrigin) || ORIGINS[0];
+  if (statusBar) {
+    statusBar.textContent = `創角介面已就緒・目前身世：${chosen ? chosen.name : ""}（可直接點選切換，無需先分配點數）`;
+  }
+  renderOriginCards();
 
   const statNames = { str: "臂力", agi: "身法", con: "根骨", int: "悟性", luk: "福緣" };
   const allocContainer = document.getElementById("alloc-stats");
@@ -1256,19 +1332,82 @@ function startGame() {
 
   acceptQuest(QUEST_TEMPLATES[0], true);
 
-  addLog(`時空交錯，你以【${origin.name}】之身降臨於金庸與古龍交匯的浩瀚江湖。你運轉起手心法<span class="log-highlight">【${origin.neigong}】</span>，手持<span class="log-highlight">${state.weapon}</span>，一段改寫群俠宿命的傳奇就此揭開序幕！`, "初入紅塵");
+  const leg = loadWuxiaLegacy();
+  let legacyMsg = "";
+  if (leg.reincarnations > 0) {
+    const bonusMoney = Math.min(25, leg.reincarnations * 5);
+    const bonusExp = Math.min(50, leg.reincarnations * 10);
+    state.money += bonusMoney;
+    state.exp += bonusExp;
+    legacyMsg = `<br><span class="log-chain">【輪迴印記・第 ${leg.reincarnations} 世】</span>前世記憶隱隱浮現，你懷揣額外 <span class="log-highlight">${bonusMoney} 兩</span> 盤纏與 <span class="log-highlight">${bonusExp} 點</span> 感悟再踏江湖！`;
+  }
+  addLog(`時空交錯，你以【${origin.name}】之身降臨於金庸與古龍交匯的浩瀚江湖。你運轉起手心法<span class="log-highlight">【${origin.neigong}】</span>，手持<span class="log-highlight">${state.weapon}</span>，一段改寫群俠宿命的傳奇就此揭開序幕！${legacyMsg}`, "初入紅塵");
   updateUI();
   renderMainActions();
   saveWuxiaState("開局存檔");
 }
 
+let reincarnateConfirmStep = 0;
+
 function resetGame() {
+  reincarnateConfirmStep = 1;
+  const modal = document.getElementById("reincarnate-confirm-modal");
+  const msgEl = document.getElementById("reincarnate-step-msg");
+  const btnEl = document.getElementById("btn-reincarnate-confirm");
+  if (!modal || !msgEl || !btnEl) {
+    executeResetGame();
+    return;
+  }
+  msgEl.innerHTML = "第 1 重確認：<strong>重入輪迴</strong>將會清除目前的自動存檔與江湖歷程，並重新開始創角。是否要繼續？";
+  btnEl.textContent = "下一步（第 2 重確認）";
+  modal.style.display = "flex";
+}
+
+function advanceReincarnateConfirm() {
+  const msgEl = document.getElementById("reincarnate-step-msg");
+  const btnEl = document.getElementById("btn-reincarnate-confirm");
+  if (reincarnateConfirmStep === 1) {
+    reincarnateConfirmStep = 2;
+    if (msgEl) {
+      msgEl.innerHTML = "第 2 重最終確認：<strong>此操作無法復原！</strong>確定要徹底抹除現有存檔並重入輪迴嗎？";
+    }
+    if (btnEl) {
+      btnEl.textContent = "確定清除並重入輪迴";
+    }
+    return;
+  }
+  cancelReincarnateConfirm();
+  executeResetGame();
+}
+
+function cancelReincarnateConfirm() {
+  reincarnateConfirmStep = 0;
+  const modal = document.getElementById("reincarnate-confirm-modal");
+  if (modal) modal.style.display = "none";
+}
+
+function executeResetGame() {
+  const prevHist = (state && Array.isArray(state.historyChanges)) ? state.historyChanges.length : 0;
+  if (state) {
+    saveWuxiaLegacy(prevHist);
+  }
   clearWuxiaSave();
   allocPoints = 6;
   baseStats = { str: 10, agi: 10, con: 10, int: 10, luk: 10 };
   initCreationUI();
-  document.getElementById("creation-modal").style.display = "flex";
+  const leg = loadWuxiaLegacy();
+  const statusBar = document.getElementById("init-status-bar");
+  if (statusBar && leg.reincarnations > 0) {
+    statusBar.textContent = `輪迴印記已凝聚（第 ${leg.reincarnations} 世輪迴・累計改寫歷史 ${leg.totalHistory} 件）— 開局將獲贈前世微幅盤纏與感悟！`;
+  }
+  const creationModal = document.getElementById("creation-modal");
+  if (creationModal) creationModal.style.display = "flex";
 }
+
+window.resetGame = resetGame;
+window.advanceReincarnateConfirm = advanceReincarnateConfirm;
+window.cancelReincarnateConfirm = cancelReincarnateConfirm;
+window.executeResetGame = executeResetGame;
 
 function recalcMaxVitals(fullHeal = false) {
   let bonusHp = 0;
@@ -1296,12 +1435,21 @@ function recalcMaxVitals(fullHeal = false) {
   }
 }
 
+function getNeigongStyleFlavor(style) {
+  if (!style) return "真氣流轉平穩。";
+  if (style.includes("剛猛") || style.includes("龍象")) return "剛猛霸道，氣血底氣雄渾。";
+  if (style.includes("清靜") || style.includes("鎮魔") || style.includes("生生")) return "氣息綿長清寧，有利閉關悟道與調息回氣。";
+  if (style.includes("吸納") || style.includes("海納") || style.includes("挪移")) return "吞吐氣機靈動，善於借力與化解異種真氣。";
+  return "心法運轉圓融，隨招式收發自如。";
+}
+
 function setActiveNeigong(artName) {
   const data = MARTIAL_ARTS[artName];
   if (!data || data.type !== "內功") return;
   state.activeNeigong = artName;
   recalcMaxVitals(false);
-  addLog(`你調息片刻，將周身經脈轉為運轉<span class="log-highlight">【${artName}】</span>（流派：${data.style || "玄功"}），氣血與內力上限隨之變化！`, "切換心法");
+  const flavor = getNeigongStyleFlavor(data.style);
+  addLog(`你調息片刻，將周身經脈轉為運轉<span class="log-highlight">【${artName}】</span>（流派：${data.style || "玄功"}）— ${flavor}`, "切換心法");
   updateUI();
   saveWuxiaState("自動存檔");
 }
@@ -1573,7 +1721,8 @@ function acceptQuest(qTemplate, silent = false) {
 
 function renderMainActions() {
   state.inEvent = false;
-  document.getElementById("action-prompt").innerText = "風雲變幻，英雄輩出。你決定這一季如何度過？";
+  const rumour = getSeasonRumour(state.turn);
+  document.getElementById("action-prompt").innerText = `${rumour.text}（${getTimeString(state.turn)}）`;
   const btnGrid = document.getElementById("action-buttons");
   btnGrid.innerHTML = "";
 
@@ -1582,7 +1731,14 @@ function renderMainActions() {
   btnTrain.className = "btn-primary";
   btnTrain.innerText = "🧘 閉關苦修（提升修為與武學熟練度）";
   btnTrain.onclick = () => {
-    const gain = 22 + Math.floor(state.stats.int * 1.6);
+    const rumour = getSeasonRumour(state.turn);
+    const ngObj = MARTIAL_ARTS[state.activeNeigong];
+    const ngStyle = (ngObj && ngObj.style) ? ngObj.style : "";
+    let bonusGain = (rumour.bonusType === "train") ? 8 : 0;
+    if (ngStyle.includes("清靜") || ngStyle.includes("鎮魔") || ngStyle.includes("生生") || ngStyle.includes("太玄")) {
+      bonusGain += 5;
+    }
+    const gain = 22 + Math.floor(state.stats.int * 1.6) + bonusGain;
     gainExp(gain);
     state.arts.forEach(a => {
       a.mastery += 25 + Math.floor(state.stats.int * 1.2);
@@ -1829,6 +1985,43 @@ const CHAIN_EVENTS = [
     onFail: () => {
       state.hp = Math.max(5, state.hp - 50);
       addLog(`龍鳳雙環威勢驚人，你震傷手臂暫退（氣血-50）。`);
+    }
+  },
+  {
+    id: "chain_yihua_twin_fate",
+    unlockCond: () => !!state.triggeredEvents["yihua_palace"] && !!state.triggeredEvents["evil_valley"] && state.fame >= 90,
+    title: "【宿命續章・絕代雙驕】惡人谷與移花宮的終極對決",
+    desc: `<span class="log-chain">當繡玉谷秘密與惡人谷風波交織，江湖傳言幕後黑手正試圖挑起新一輪武林浩劫！</span>你與小魚兒、花無缺並肩立於谷口，準備迎戰強敵。`,
+    reqPower: 195,
+    onSuccess: () => {
+      state.fame += 110;
+      state.karma += 35;
+      addLog(`<span class="log-success">你以機智與絕世武功拆穿幕後挑撥，花無缺與小魚兒兄弟同心，一掌一劍震懾群雄，江湖再起一段兄弟佳話！</span>`);
+      learnMartialArt("天山折梅手", "你在交手與悟道中融匯折梅手勢之精妙：");
+      recordHistory("【雙驕同心】你促成花無缺與小魚兒並肩平息風波，江湖傳頌雙驕佳話！");
+    },
+    onFail: () => {
+      state.hp = Math.max(10, state.hp - 45);
+      addLog(`谷中暗流洶湧，你與群雄激戰後略感疲憊，所幸全身而退（氣血-45）。`);
+    }
+  },
+  {
+    id: "chain_xiangyang_legend",
+    unlockCond: () => !!state.triggeredEvents["xiangyang_battle"] && !!state.triggeredEvents["huashan_lunjian"] && state.fame >= 150,
+    title: "【宿命續章・俠之大者】神鵰俠侶與華山餘韻・守望邊關",
+    desc: `<span class="log-chain">華山論劍餘波未平，邊關烽火再起！</span>你立於城樓之上，回望一路走來的恩怨情仇與知己摯友，準備寫下屬於自己的俠之大者篇章。`,
+    reqPower: 240,
+    onSuccess: () => {
+      state.fame += 130;
+      state.karma += 50;
+      addLog(`<span class="log-success">你一劍鎮守關隘，令來犯之敵望風而逃。群俠齊聚城頭舉杯，稱你為名副其實的「俠之大者」！</span>`);
+      learnMartialArt("神劍訣", "你在生死關頭悟出返璞歸真之劍意：");
+      recordHistory("【俠之大者】你守望邊關、威震金古群俠，成就千古流傳的武林傳說！");
+    },
+    onFail: () => {
+      state.hp = Math.max(10, state.hp - 50);
+      gainExp(50);
+      addLog(`關前激戰驚心動魄，你雖受創卻在生死一線間有所領悟（修為+50）。`);
     }
   }
 ];
@@ -2374,7 +2567,12 @@ function triggerStoryEvent() {
   const ev = pool[Math.floor(Math.random() * pool.length)];
   state.triggeredEvents[ev.id] = true;
 
-  addLog(ev.desc, ev.title);
+  let compLine = "";
+  if (Array.isArray(state.companions) && state.companions.length > 0 && Math.random() < 0.65) {
+    const c = state.companions[Math.floor(Math.random() * state.companions.length)];
+    compLine = `<div style="margin-top:6px; font-size:0.86rem; color:#8ee0c5;">💬 【同行知己・${c.name}】低聲道：「${c.name}願與你共進退，此局且看你如何落子。」</div>`;
+  }
+  addLog(ev.desc + compLine, ev.title);
   document.getElementById("action-prompt").innerText = "歷史的車輪正在轉動，你的抉擇將改寫江湖命運：";
 
   const btnGrid = document.getElementById("action-buttons");
@@ -2508,12 +2706,16 @@ window.adjustStat = adjustStat;
     if (!target) return false;
     var card = target.closest ? target.closest(".origin-card") : null;
     if (card) {
-      var allCards = modal.querySelectorAll(".origin-card");
-      allCards.forEach(function(c) { c.classList.remove("selected"); });
-      card.classList.add("selected");
       var oid = card.getAttribute("data-origin");
-      if (oid && typeof selectedOrigin !== "undefined") {
-        selectedOrigin = oid;
+      if (oid && typeof selectOriginCard === "function") {
+        selectOriginCard(oid);
+      } else {
+        var allCards = modal.querySelectorAll(".origin-card");
+        allCards.forEach(function(c) { c.classList.remove("selected"); });
+        card.classList.add("selected");
+        if (oid && typeof selectedOrigin !== "undefined") {
+          selectedOrigin = oid;
+        }
       }
       return true;
     }
@@ -2552,5 +2754,21 @@ window.adjustStat = adjustStat;
 })();
 
 </script>
+
+<div class="modal-overlay" id="reincarnate-confirm-modal" style="display: none; z-index: 2200;">
+  <div class="modal-box" style="max-width: 440px;">
+    <h3 style="color: var(--accent-gold); margin-bottom: 8px;">重入輪迴・多重確認</h3>
+    <p id="reincarnate-step-msg" style="color: var(--text-main); font-size: 0.92rem; line-height: 1.65; margin-bottom: 16px;">
+      第 1 重確認：<strong>重入輪迴</strong>將會清除目前的自動存檔與江湖歷程，並重新開始創角。是否要繼續？
+    </p>
+    <div style="display: flex; gap: 10px; justify-content: flex-end;">
+      <button type="button" class="btn-small" onclick="cancelReincarnateConfirm()">取消</button>
+      <button type="button" class="btn-small" id="btn-reincarnate-confirm" style="border-color: #c95b4b; color: #ff9e8f;" onclick="advanceReincarnateConfirm()">
+        下一步（第 2 重確認）
+      </button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
