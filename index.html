@@ -1338,7 +1338,7 @@ const SHOP_ITEMS = {
 const SPECIAL_ITEMS = {
   "大還丹": {
     cat: "medicine", price: 55, sellPrice: 28, icon: "💊", divinePill: true,
-    desc: "【神藥・僅限奇遇/任務/登塔】珍貴療傷聖藥，恢復 140 點氣血與 60 點內力，並解除真氣反噬。",
+    desc: "珍貴療傷聖藥，恢復 140 點氣血與 60 點內力，並解除真氣反噬。",
     use: () => {
       const beforeHp = state.hp;
       const beforeMp = state.mp;
@@ -1355,7 +1355,7 @@ const SPECIAL_ITEMS = {
   },
   "玉露還神丹": {
     cat: "medicine", price: 40, sellPrice: 20, icon: "💧", divinePill: true,
-    desc: "【神藥・僅限奇遇/任務/登塔】清心凝神之丹，恢復 90 點內力並回復 1 點修神，解除修為瓶頸。",
+    desc: "清心凝神聖藥，恢復 90 點內力並回復 1 點修神，解除修為瓶頸。",
     use: () => {
       state.mp = Math.min(state.maxMp, state.mp + 90);
       state.stamina = Math.min(state.maxStamina || 3, (state.stamina || 0) + 1);
@@ -1369,7 +1369,7 @@ const SPECIAL_ITEMS = {
   },
   "九轉金丹": {
     cat: "stat", price: 140, sellPrice: 70, icon: "✨", divinePill: true,
-    desc: "【神藥・僅限奇遇/任務/登塔】傳說靈丹，服用後「臂力 +1、根骨 +1」並大幅提升修為 40 點。",
+    desc: "傳說淬體聖藥，服用後臂力 +1、根骨 +1，並增加 40 點修為。",
     use: () => {
       state.stats.str += 1;
       state.stats.con += 1;
@@ -1381,7 +1381,7 @@ const SPECIAL_ITEMS = {
   },
   "天山雪蓮": {
     cat: "stat", price: 130, sellPrice: 65, icon: "❄️", divinePill: true,
-    desc: "【神藥・僅限奇遇/任務/登塔】冰山奇珍，服用後「悟性 +1、身法 +1」，氣血與內力全滿。",
+    desc: "冰山奇珍聖藥，服用後悟性 +1、身法 +1，並回滿氣血與內力。",
     use: () => {
       state.stats.int += 1;
       state.stats.agi += 1;
@@ -1392,7 +1392,7 @@ const SPECIAL_ITEMS = {
   },
   "太白悟道茶": {
     cat: "stat", price: 95, sellPrice: 48, icon: "🍵", divinePill: true,
-    desc: "【神藥・僅限奇遇/任務/登塔】名宿珍藏靈茶，服用後「悟性 +1」並獲得 50 點修為。",
+    desc: "名宿珍藏靈茶，飲後悟性 +1，並增加 50 點修為。",
     use: () => {
       state.stats.int += 1;
       gainExp(50);
@@ -1402,7 +1402,7 @@ const SPECIAL_ITEMS = {
   },
   "五福聚寶玉": {
     cat: "stat", price: 110, sellPrice: 55, icon: "🔮", divinePill: true,
-    desc: "【神藥・僅限奇遇/任務/登塔】溫潤古玉，佩玩參悟後「福緣 +1」並增加 25 兩銀兩機緣。",
+    desc: "溫潤古玉奇珍，參悟後福緣 +1，並獲贈 25 兩銀子。",
     use: () => {
       state.stats.luk += 1;
       state.money += 25;
@@ -1412,7 +1412,7 @@ const SPECIAL_ITEMS = {
   },
   "洗髓伐毛丸": {
     cat: "stat", price: 120, sellPrice: 60, icon: "🔥", divinePill: true,
-    desc: "【神藥・僅限奇遇/任務/登塔】洗滌經脈奇藥，服用後「根骨 +1、臂力 +1」，氣血上限永久提升。",
+    desc: "洗髓易筋聖藥，服用後根骨 +1、臂力 +1，並提升氣血上限。",
     use: () => {
       state.stats.con += 1;
       state.stats.str += 1;
@@ -1423,7 +1423,7 @@ const SPECIAL_ITEMS = {
   },
   "斷腸草": {
     cat: "material", price: 50, sellPrice: 25, icon: "🌱",
-    desc: "絕情谷奇草，戰鬥中淬毒破敵（造成 38 點毒性傷害），或平時回氣血 35 點。",
+    desc: "絕情谷奇草，對敵造成 38 點毒性傷害，或平時恢復 35 點氣血。",
     use: () => {
       if (state.battle) {
         const poisonDmg = 38 + Math.floor((state.stats.int || 10) * 0.8);
@@ -2822,40 +2822,53 @@ function advanceActiveQuest() {
 // Requirement 1: Non-repeating bounty board selection
 function openQuestBoardModal() {
   if (!state) return;
-  const activeCount = state.quests.filter(q => !q.done).length;
+  const activeQuests = state.quests.filter(q => !q.done);
+  const activeCount = activeQuests.length;
   const available = QUEST_TEMPLATES.filter(tpl => !state.quests.some(q => q.id === tpl.id));
   const subGrid = document.getElementById("action-buttons");
   const promptEl = document.getElementById("action-prompt");
   subGrid.innerHTML = "";
-  promptEl.innerText = `📜 江湖懸賞榜（進行中 ${activeCount}/3・可接委託剩餘 ${available.length} 項）：`;
+  promptEl.innerText = `📜 江湖懸賞榜（進行中 ${activeCount}/3・未接委託 ${available.length} 項）`;
 
-  if (available.length === 0) {
-    addLog("目前江湖懸賞榜上的所有委託皆已接取或圓滿結算，不會再重複出現！", "江湖懸賞榜");
-    renderMainActions();
-    return;
-  }
-
-  // Deterministic/session-consistent batch or first 5 unaccepted quests
-  available.slice(0, 5).forEach(tpl => {
-    const rewardBits = [];
-    if (tpl.reward.money) rewardBits.push(`${tpl.reward.money}兩`);
-    if (tpl.reward.fame) rewardBits.push(`聲望+${tpl.reward.fame}`);
-    if (tpl.reward.art) rewardBits.push(`武學【${tpl.reward.art}】`);
-    if (tpl.reward.weapon) rewardBits.push(`神兵【${tpl.reward.weapon}】`);
-    if (tpl.reward.pill) rewardBits.push(`神藥【${tpl.reward.pill}】`);
-
+  activeQuests.forEach(q => {
+    const isCur = state.activeQuest && state.activeQuest.id === q.id;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "btn-quest";
-    btn.disabled = activeCount >= 3;
-    btn.innerText = `📌 ${tpl.title}（${rewardBits.join("、")}）`;
-    btn.title = tpl.desc;
+    btn.className = isCur ? "btn-primary" : "btn-quest";
+    btn.innerText = `${isCur ? "★進行中・" : "▶設為主線・"}${q.title}（${q.progress || 0}/${q.targetSteps || 2}）`;
     btn.onclick = () => {
-      acceptQuest(tpl, false);
-      nextTurn();
+      state.activeQuest = q;
+      const res = advanceActiveQuest();
+      if (res !== "battle") nextTurn();
     };
     subGrid.appendChild(btn);
   });
+
+  if (available.length > 0) {
+    const seed = ((Number(state.turn) || 1) + state.quests.length * 3) % available.length;
+    const rotated = available.slice(seed).concat(available.slice(0, seed));
+    rotated.slice(0, 4).forEach(tpl => {
+      const rewardBits = [];
+      if (tpl.reward.money) rewardBits.push(`${tpl.reward.money}兩`);
+      if (tpl.reward.fame) rewardBits.push(`聲望+${tpl.reward.fame}`);
+      if (tpl.reward.art) rewardBits.push(`【${tpl.reward.art}】`);
+      if (tpl.reward.weapon) rewardBits.push(`【${tpl.reward.weapon}】`);
+      if (tpl.reward.pill) rewardBits.push(`【${tpl.reward.pill}】`);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-quest";
+      btn.disabled = activeCount >= 3;
+      btn.innerText = `📌 ${tpl.title}｜${rewardBits.join("・")}`;
+      btn.onclick = () => {
+        acceptQuest(tpl, false);
+        nextTurn();
+      };
+      subGrid.appendChild(btn);
+    });
+  } else if (activeCount === 0) {
+    addLog("江湖懸賞榜上的委託皆已圓滿結算！", "江湖懸賞榜");
+  }
 
   const backBtn = document.createElement("button");
   backBtn.type = "button";
@@ -3458,7 +3471,7 @@ function renderMainActions() {
   const btnGrid = document.getElementById("action-buttons");
   btnGrid.innerHTML = "";
 
-  // 1. 推進當前任務 或 挑選懸賞任務
+  // 1. 推進當前任務（若有進行中任務）
   if (state.activeQuest && !state.activeQuest.done) {
     const btnStepQ = document.createElement("button");
     btnStepQ.type = "button";
@@ -3470,16 +3483,9 @@ function renderMainActions() {
       if (res !== "battle") nextTurn();
     };
     btnGrid.appendChild(btnStepQ);
-  } else {
-    const btnPickQ = document.createElement("button");
-    btnPickQ.type = "button";
-    btnPickQ.className = "btn-quest";
-    btnPickQ.innerText = "📜 挑選江湖懸賞任務（不重複）";
-    btnPickQ.onclick = () => openQuestBoardModal();
-    btnGrid.appendChild(btnPickQ);
   }
 
-  // 2. 閉關苦修（消耗修神，現實時間自動回復）
+  // 2. 閉關苦修
   const btnTrain = document.createElement("button");
   btnTrain.type = "button";
   btnTrain.className = "btn-primary";
@@ -3518,14 +3524,14 @@ function renderMainActions() {
   };
   btnGrid.appendChild(btnTrain);
 
-  // 3. 遊歷江湖（整合劇情、踢館、名宿奇遇與強敵）
+  // 3. 遊歷江湖（移除括號描述）
   const btnRoam = document.createElement("button");
   btnRoam.type = "button";
-  btnRoam.innerText = "🏔️ 遊歷江湖（劇情／踢館／奇遇）";
+  btnRoam.innerText = "🏔️ 遊歷江湖";
   btnRoam.onclick = () => triggerUnifiedRoam();
   btnGrid.appendChild(btnRoam);
 
-  // 4. 通天千層塔（1000層，每50層大關，難度遞增，獎勵隨層數提升）
+  // 4. 通天千層塔
   const btnTower = document.createElement("button");
   btnTower.type = "button";
   btnTower.className = "btn-chain";
@@ -3534,7 +3540,7 @@ function renderMainActions() {
   btnTower.onclick = () => openTowerModal();
   btnGrid.appendChild(btnTower);
 
-  // 5. 江湖懸賞榜按鈕
+  // 5. 整合後的江湖懸賞榜
   const btnBoard = document.createElement("button");
   btnBoard.type = "button";
   btnBoard.className = "btn-quest";
@@ -3543,7 +3549,7 @@ function renderMainActions() {
   btnBoard.onclick = () => openQuestBoardModal();
   btnGrid.appendChild(btnBoard);
 
-  // 6. 打聽江湖風聲（茶樓秘聞與動態傳聞）
+  // 6. 打聽江湖風聲
   const btnRumor = document.createElement("button");
   btnRumor.type = "button";
   btnRumor.className = "btn-scroll";
