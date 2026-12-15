@@ -1082,7 +1082,7 @@ const WANDERING_MASTERS = [
     name: "段譽", title: "大理世子", art: "六脈神劍", reqStat: "luk", reqVal: 14,
     desc: "他一身白衣略顯風塵，一雙眼睛清澈好奇，談起奇聞異事便眉飛色舞。",
     trialQuest: {
-      id: "trial_duanyu",
+      id: "trial_duanyu_wuliang",
       title: "【名宿考驗・段譽】無量玉璧旁護持秘笈不被宵小奪走",
       desc: "段譽皺眉道：「我本不愛習武，可無量山玉璧秘笈若落入惡徒之手便糟了！你替我守住玉璧，我把六脈神劍氣脈之理告訴你。」",
       reqPower: 165,
@@ -2077,6 +2077,16 @@ function openTowerModal() {
   subGrid.appendChild(btnBack);
 }
 
+function openMentorEncounterModal(m) {
+  if (!m) return;
+  state.inEvent = true;
+  if (typeof renderMentorEncounterActions === "function") {
+    renderMentorEncounterActions(m);
+  } else if (typeof updateUI === "function") {
+    updateUI();
+  }
+}
+
 function triggerUnifiedRoam() {
   const roll = Math.random();
   if (roll < 0.42) {
@@ -2848,6 +2858,19 @@ const JINGU_MARTIAL_STAGES = [
   "出神入化", "返璞歸真", "武道通玄", "天人合一", "無招勝有招",
   "獨步天下", "古今無雙"
 ];
+function formatArtStage(level) {
+  const lv = Math.max(1, Number(level) || 1);
+  if (typeof JINGU_MARTIAL_STAGES !== "undefined" && Array.isArray(JINGU_MARTIAL_STAGES) && JINGU_MARTIAL_STAGES.length > 0) {
+    const idx = Math.max(0, Math.min(JINGU_MARTIAL_STAGES.length - 1, lv - 1));
+    return JINGU_MARTIAL_STAGES[idx];
+  }
+  const fallback = [
+    "初窺門徑", "略有小成", "融會貫通", "登堂入室", "爐火純青",
+    "出神入化", "返璞歸真", "武道通玄", "天人合一", "無招勝有招",
+    "獨步天下", "古今無雙"
+  ];
+  return fallback[Math.max(0, Math.min(fallback.length - 1, lv - 1))];
+}
 window.formatArtStage = formatArtStage;
 
 // === 全面高階武學前置脈絡與試煉條件（鎮派・絕世・神功皆有武學/修為/名望/殘頁門檻） ===
@@ -6234,7 +6257,7 @@ const STORY_EVENTS = [
     ]
   },
   {
-    id: "guangmingding",
+    id: "guangmingding_ex",
     title: "【倚天屠龍】光明頂之戰・乾坤挪移與群雄局勢",
     desc: "光明頂上風雲變色，張無忌挺身而出，以乾坤大挪移化解多路強招，趙敏與群雄亦在暗中觀察局勢變化。",
     choices: [
