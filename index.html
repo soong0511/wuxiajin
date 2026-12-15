@@ -7039,5 +7039,193 @@ document.addEventListener("visibilitychange", function() {
 });
 
 </script>
+<script>
+(function ensureCreationModalWorks() {
+  const FALLBACK_ORIGINS = [
+    { id: "scholar", name: "落魄書生", desc: "博聞強記，熟知江湖秘聞與武學理路。", bonus: { int: 3, luk: 1 }, money: 15, art: "全真劍法", neigong: "基本內功" },
+    { id: "orphan", name: "市井孤兒", desc: "街頭打滾多年，身法靈活、機緣頗佳。", bonus: { agi: 2, luk: 2 }, money: 35, art: "羅漢拳", neigong: "基本內功" },
+    { id: "heir", name: "沒落世家", desc: "家道中落但根基尚存，筋骨與臂力不俗。", bonus: { con: 2, str: 2 }, money: 55, art: "華山劍法", neigong: "基本內功" },
+    { id: "wanderer", name: "荒野奇童", desc: "山林長大，體魄強健、直覺敏銳。", bonus: { str: 3, con: 1 }, money: 10, art: "武當長拳", neigong: "基本內功" }
+  ];
+
+  const STAT_LABELS = { str: "臂力", agi: "身法", con: "根骨", int: "悟性", luk: "福緣" };
+
+  window.__creationState = window.__creationState || {
+    pointsLeft: 6,
+    selectedOrigin: "scholar",
+    stats: { str: 10, agi: 10, con: 10, int: 10, luk: 10 }
+  };
+
+  function getOriginsList() {
+    if (typeof ORIGINS !== "undefined" && Array.isArray(ORIGINS) && ORIGINS.length > 0) {
+      return ORIGINS;
+    }
+    return FALLBACK_ORIGINS;
+  }
+
+  function renderFallbackOrigins() {
+    const container = document.getElementById("origin-list");
+    if (!container) return;
+    const list = getOriginsList();
+    const curId = window.__creationState.selectedOrigin;
+    container.innerHTML = "";
+    list.forEach(o => {
+      const card = document.createElement("div");
+      const active = o.id === curId;
+      card.className = "origin-card" + (active ? " selected" : "");
+      card.setAttribute("data-origin", o.id);
+      const artName = o.art || "基本武學";
+      const neigongName = o.neigong || "基本內功";
+      card.innerHTML = `<h4>${o.name}</h4><p>${o.desc || ""}</p><p style="color:#c9a050;margin-top:4px;">起手：【${artName}】+【${neigongName}】</p>`;
+      card.addEventListener("click", function(e) {
+        e.preventDefault();
+        window.__creationState.selectedOrigin = o.id;
+        if (typeof window.selectOriginCard === "function") {
+          try { window.selectOriginCard(o.id); } catch (_) {}
+        }
+        renderFallbackOrigins();
+      });
+      container.appendChild(card);
+    });
+  }
+
+  function renderFallbackStats() {
+    const alloc = document.getElementById("alloc-stats");
+    const ptsEl = document.getElementById("points-left");
+    if (ptsEl) ptsEl.textContent = String(window.__creationState.pointsLeft);
+    if (!alloc) return;
+    alloc.innerHTML = "";
+    Object.keys(STAT_LABELS).forEach(key => {
+      const val = window.__creationState.stats[key];
+      const box = document.createElement("div");
+      box.className = "stat-item";
+      box.style.alignItems = "center";
+      box.innerHTML = `
+        <span>${STAT_LABELS[key]}：<strong>${val}</strong></span>
+        <div>
+          <button type="button" class="btn-small" data-stat="${key}" data-delta="-1">-</button>
+          <button type="button" class="btn-small" data-stat="${key}" data-delta="1">+</button>
+        </div>
+      `;
+      box.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", function(e) {
+          e.preventDefault();
+          const delta = Number(btn.getAttribute("data-delta")) || 0;
+          if (delta > 0 && window.__creationState.pointsLeft <= 0) return;
+          if (delta < 0 && window.__creationState.stats[key] <= 8) return;
+          window.__creationState.stats[key] += delta;
+          window.__creationState.pointsLeft -= delta;
+          renderFallbackStats();
+        });
+      });
+      alloc.appendChild(box);
+    });
+  }
+
+  function safeInitCreation() {
+    const originList = document.getElementById("origin-list");
+    const allocStats = document.getElementById("alloc-stats");
+    const needsRender = (originList && originList.children.length === 0) || (allocStats && allocStats.children.length === 0);
+
+    if (typeof window.initCreationUI === "function" && needsRender) {
+      try {
+        window.initCreationUI();
+      } catch (err) {
+        console.warn("initCreationUI fallback:", err);
+      }
+    }
+    if (originList && originList.children.length === 0) renderFallbackOrigins();
+    if (allocStats && allocStats.children.length === 0) renderFallbackStats();
+  }
+
+  function safeStartGame() {
+    const modal = document.getElementById("creation-modal");
+    if (typeof window.startGame === "function") {
+      try {
+        window.startGame();
+        if (modal && modal.style.display !== "none" && window.state) {
+          modal.style.display = "none";
+        }
+        return;
+      } catch (err) {
+        console.warn("startGame fallback:", err);
+      }
+    }
+
+    const nameInput = document.getElementById("char-name");
+    const charName = (nameInput && nameInput.value ? nameInput.value.trim() : "") || "無名俠客";
+    const list = getOriginsList();
+    const origin = list.find(o => o.id === window.__creationState.selectedOrigin) || list[0];
+    const finalStats = Object.assign({}, window.__creationState.stats);
+    if (origin && origin.bonus) {
+      Object.keys(origin.bonus).forEach(k => {
+        finalStats[k] = (finalStats[k] || 10) + origin.bonus[k];
+      });
+    }
+
+    window.state = Object.assign(window.state || {}, {
+      name: charName,
+      origin: origin ? origin.name : "江湖散人",
+      turn: 1,
+      hp: 90 + finalStats.con * 6,
+      maxHp: 90 + finalStats.con * 6,
+      mp: 40 + finalStats.int * 4,
+      maxMp: 40 + finalStats.int * 4,
+      exp: 0,
+      maxExp: 100,
+      stats: finalStats,
+      fame: 5,
+      karma: 0,
+      money: origin ? origin.money : 20,
+      sect: "無門無派",
+      sectId: null,
+      master: "尚無師父",
+      weapon: "凡鐵長劍",
+      activeNeigong: origin ? origin.neigong : "基本內功",
+      arts: origin
+        ? [{ name: origin.art, level: 1, mastery: 0 }, { name: origin.neigong, level: 1, mastery: 0 }]
+        : [{ name: "基本內功", level: 1, mastery: 0 }],
+      quests: [],
+      companions: [],
+      historyChanges: [],
+      triggeredEvents: {},
+      stamina: 3,
+      maxStamina: 3,
+      inEvent: false,
+      battle: null
+    });
+
+    if (modal) modal.style.display = "none";
+    if (typeof window.updateUI === "function") try { window.updateUI(); } catch (_) {}
+    if (typeof window.renderMainActions === "function") try { window.renderMainActions(); } catch (_) {}
+  }
+
+  function bindStartButton() {
+    const btn = document.getElementById("btn-start-game");
+    if (!btn || btn.dataset.safeStartBound === "1") return;
+    btn.dataset.safeStartBound = "1";
+    btn.addEventListener("click", function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      safeStartGame();
+    });
+  }
+
+  function boot() {
+    bindStartButton();
+    const modal = document.getElementById("creation-modal");
+    if (modal && modal.style.display !== "none" && !window.state) {
+      safeInitCreation();
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+  setTimeout(boot, 100);
+})();
+</script>
 </body>
 </html>
