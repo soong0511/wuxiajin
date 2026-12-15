@@ -695,21 +695,99 @@ const SYNERGIES = [
   { name: "一指禪功", arts: ["一陽指", "六脈神劍"], bonus: 40, desc: "以一陽指為基，催動無形劍氣，收發自如。" },
   { name: "左右分心", arts: ["左右互搏", "黯然銷魂掌"], bonus: 38, desc: "一心二用，左右雙掌齊出，威震八方。" },
   { name: "天山折梅", arts: ["天山六陽掌", "天山折梅手"], bonus: 36, desc: "融匯天山絕學，折梅化劍，掌勁無形。" },
-  { name: "神劍歸宗", arts: ["奪命十三劍", "神劍訣"], bonus: 44, desc: "生死一線之劍與返璞歸真之劍相逢。" }
+  { name: "神劍歸宗", arts: ["奪命十三劍", "神劍訣"], bonus: 44, desc: "生死一線之劍與返璞歸真之劍相逢。" },
+  { name: "五絕氣宗", arts: ["先天功", "一陽指"], bonus: 42, desc: "中神通先天真氣與南帝一陽指相合，守禦生生不息、克制邪功。" },
+  { name: "桃花奇門", arts: ["彈指神通", "碧海潮生曲"], bonus: 38, desc: "東邪指勁破風、簫聲攝魄，奇門妙術變幻莫測。" },
+  { name: "北冥六脈", arts: ["北冥神功", "六脈神劍"], bonus: 48, desc: "以北冥海納之雄渾內力催動六脈無形劍氣，無堅不摧。" },
+  { name: "太玄無相", arts: ["太玄經", "小無相功"], bonus: 46, desc: "不著形相而萬法歸一，石壁蝌蚪文與道家無相真氣相融。" },
+  { name: "乾坤九陽", arts: ["乾坤大挪移", "九陽神功"], bonus: 45, desc: "九陽至剛至柔護體，配合乾坤大挪移牽引挪移，四兩撥千斤。" },
+  { name: "鳳舞靈犀", arts: ["鳳舞九天", "靈犀一指"], bonus: 40, desc: "身法如鳳展翅，雙指夾鋒無物不破，陸小鳳絕學雙璧。" }
 ];
 
 const WEAPONS = {
-  "凡鐵長劍": { power: 5, desc: "尋常鐵匠鋪打造的佩劍。" },
-  "君子淑女劍": { power: 18, desc: "絕情谷藏劍室名劍，烏黑無鋒，雙劍合璧威力無窮。" },
-  "打狗棒": { power: 30, desc: "丐幫幫主信物，通體碧綠，堅韌無比。" },
-  "玄鐵重劍": { power: 32, desc: "劍魔獨孤求敗四十歲前所用，重八八六十四斤，大巧不工。" },
-  "割鹿刀": { power: 34, desc: "徐魯子鑄造的天下第一名刀，為蕭十一郎所有。" },
-  "倚天劍": { power: 36, desc: "郭靖黃蓉以玄鐵鑄就的絕世神兵，削鐵如泥。" },
-  "屠龍刀": { power: 38, desc: "武林至尊，寶刀屠龍，號令天下，莫敢不從。" },
-  "小李飛刀（母刀）": { power: 40, desc: "百曉生兵器譜排名第三，薄如柳葉，寒光凜冽。" },
-  "秋水無痕劍": { power: 42, desc: "萬梅山莊寒鐵所鑄，劍氣森寒，不染塵埃。" },
-  "神劍": { power: 44, desc: "神劍山莊世代相傳之神兵，劍氣沖霄。" }
+  "凡鐵長劍": { power: 5, kind: "sword", critBonus: 0.02, bonusDmg: 0, desc: "尋常鐵匠鋪打造的佩劍，鋒刃平實。" },
+  "君子淑女劍": { power: 18, kind: "sword", critBonus: 0.06, bonusDmg: 8, desc: "絕情谷藏劍室名劍，烏黑無鋒，劍氣含勁、身法輕靈。" },
+  "打狗棒": { power: 30, kind: "staff", critBonus: 0.05, bonusDmg: 14, desc: "丐幫幫主信物，通體碧綠，守禦卸力與破招皆穩。" },
+  "玄鐵重劍": { power: 32, kind: "sword", critBonus: 0.04, bonusDmg: 24, heavy: true, desc: "劍魔獨孤求敗四十歲前所用，重八八六十四斤，大巧不工、重劈破防。" },
+  "割鹿刀": { power: 34, kind: "blade", critBonus: 0.08, bonusDmg: 18, desc: "徐魯子鑄造的天下第一名刀，刀勢凌厲、暴擊銳利。" },
+  "倚天劍": { power: 36, kind: "sword", critBonus: 0.09, bonusDmg: 22, desc: "郭靖黃蓉以玄鐵鑄就的絕世神兵，削鐵如泥、劍氣縱橫。" },
+  "屠龍刀": { power: 38, kind: "blade", critBonus: 0.07, bonusDmg: 28, heavy: true, desc: "武林至尊，寶刀屠龍，號令天下，剛猛無儔。" },
+  "小李飛刀（母刀）": { power: 40, kind: "dart", critBonus: 0.14, bonusDmg: 22, desc: "百曉生兵器譜排名第三，薄如柳葉，寒光凜冽、要害暴擊極高。" },
+  "秋水無痕劍": { power: 42, kind: "sword", critBonus: 0.11, bonusDmg: 26, desc: "萬梅山莊寒鐵所鑄，劍氣森寒，不染塵埃、身法連動極佳。" },
+  "神劍": { power: 44, kind: "sword", critBonus: 0.12, bonusDmg: 32, desc: "神劍山莊世代相傳之神兵，劍氣沖霄、萬法難擋。" }
 };
+
+function getWeaponCombatEffect(artType) {
+  const wName = state.weapon;
+  const w = wName && WEAPONS[wName] ? WEAPONS[wName] : null;
+  if (!w) return { dmgAdd: 0, critAdd: 0, guardAdd: 0, note: "" };
+
+  let dmgAdd = w.bonusDmg || 0;
+  let critAdd = w.critBonus || 0;
+  let guardAdd = 0;
+  const notes = [];
+
+  if (w.kind === "sword" && artType === "劍法") {
+    dmgAdd += Math.floor(w.power * 0.35);
+    critAdd += 0.04;
+    notes.push("人劍合一");
+  } else if (w.kind === "blade" && artType === "刀法") {
+    dmgAdd += Math.floor(w.power * 0.38);
+    notes.push("刀勢開闔");
+  } else if (w.kind === "staff" && (artType === "棍棒" || artType === "拳掌")) {
+    dmgAdd += Math.floor(w.power * 0.25);
+    guardAdd += 0.08;
+    notes.push("棍棒護體");
+  } else if (w.kind === "dart" && (artType === "暗器" || artType === "輕功")) {
+    dmgAdd += Math.floor(w.power * 0.32);
+    critAdd += 0.06;
+    notes.push("飛刀奪魄");
+  }
+
+  if (w.heavy) {
+    dmgAdd += 10;
+    notes.push("重兵破防");
+  }
+
+  return {
+    dmgAdd,
+    critAdd,
+    guardAdd,
+    note: notes.length ? `【${wName}・${notes.join("、")}】` : `【${wName}】`
+  };
+}
+
+function getActiveNeigongCombatEffect() {
+  const ngName = state.activeNeigong;
+  const ng = ngName && MARTIAL_ARTS[ngName] ? MARTIAL_ARTS[ngName] : null;
+  const style = (ng && ng.style) ? ng.style : "";
+  const eff = {
+    dmgMult: 1.0,
+    mpRegenAdd: 0,
+    hpRegenAdd: 0,
+    dodgeAdd: 0,
+    enemyDmgMult: 1.0,
+    label: ngName ? `${ngName}` : "無"
+  };
+
+  if (!style) return eff;
+  if (style.includes("剛猛") || style.includes("霸道") || style.includes("烈火")) {
+    eff.dmgMult += 0.08;
+    eff.enemyDmgMult -= 0.05;
+  }
+  if (style.includes("吸納") || style.includes("海納") || style.includes("紫氣") || style.includes("太玄")) {
+    eff.mpRegenAdd += 5;
+  }
+  if (style.includes("挪移") || style.includes("靈動") || style.includes("清靜")) {
+    eff.dodgeAdd += 0.05;
+    eff.enemyDmgMult -= 0.08;
+  }
+  if (style.includes("洗髓") || style.includes("回生") || style.includes("生生") || style.includes("陰陽") || style.includes("鎮魔")) {
+    eff.hpRegenAdd += Math.max(8, Math.floor((state.stats.con || 10) * 0.6));
+    eff.enemyDmgMult -= 0.06;
+  }
+  return eff;
+}
 
 const TIER_INFO = {
   basic: { label: "入門", cls: "tier-basic" },
@@ -961,6 +1039,50 @@ const WANDERING_MASTERS = [
       reqPower: 155,
       rewardText: "狄雲雙掌合十：「神照經可起死回生，願此功助你行俠仗義。」"
     }
+  },
+  {
+    name: "一燈大師", title: "南帝・段智興", art: "一陽指", reqStat: "int", reqVal: 14,
+    desc: "他身披粗布僧衣，眉目慈悲祥和，周身卻有一股溫潤醇厚的純陽氣息。",
+    trialQuest: {
+      id: "trial_yideng",
+      title: "【名宿考驗・一燈大師】化解山道恩怨並護送傷患",
+      desc: "一燈大師雙手合十：「昔年貪嗔痴念誤人良多。你若能以慈悲與定力化解山道紛爭，老衲便傳你一陽指點穴之法。」",
+      reqPower: 145,
+      rewardText: "一燈大師慈和一笑：「心無執念，指力自能剛柔並濟。這門《一陽指》便傳予你。」"
+    }
+  },
+  {
+    name: "段譽", title: "大理世子", art: "六脈神劍", reqStat: "luk", reqVal: 14,
+    desc: "他一身白衣略顯風塵，一雙眼睛清澈好奇，談起奇聞異事便眉飛色舞。",
+    trialQuest: {
+      id: "trial_duanyu",
+      title: "【名宿考驗・段譽】無量玉璧旁護持秘笈不被宵小奪走",
+      desc: "段譽皺眉道：「我本不愛習武，可無量山玉璧秘笈若落入惡徒之手便糟了！你替我守住玉璧，我把六脈神劍氣脈之理告訴你。」",
+      reqPower: 165,
+      rewardText: "段譽拍手笑道：「太好了！你看我運氣之流轉，這《六脈神劍》心法你也一併參悟吧！」"
+    }
+  },
+  {
+    name: "石破天", title: "俠客島奇俠", art: "太玄經", reqStat: "con", reqVal: 15,
+    desc: "他衣衫質樸，神情純真木訥，可只要一動手，周身真氣便如江海奔湧、渾然天成。",
+    trialQuest: {
+      id: "trial_shipotian",
+      title: "【名宿考驗・石破天】在俠客島石室前抵擋強敵試煉",
+      desc: "石破天撓頭笑道：「石壁上的字我一個也不認得，不過大家說要試試你的本事。你打贏眼前這位高手，我帶你看石壁上的畫！」",
+      reqPower: 185,
+      rewardText: "石破天憨笑道：「你看，這裡的字跟小蝌蚪一樣好看！你跟著氣流走，這《太玄經》自然就通啦。」"
+    }
+  },
+  {
+    name: "張無忌", title: "明教教主", art: "乾坤大挪移", reqStat: "int", reqVal: 14,
+    desc: "他神色溫和敦厚，眉宇間帶著幾分少年俠氣，運功時氣息圓融、剛柔並蓄。",
+    trialQuest: {
+      id: "trial_zhangwuji",
+      title: "【名宿考驗・張無忌】光明頂外化解多方門派誤會與強敵",
+      desc: "張無忌拱手道：「明教與各派本無深仇大恨，只是有人暗中挑撥。你若能助我平息紛爭，我便將乾坤大挪移心法與你交流。」",
+      reqPower: 170,
+      rewardText: "張無忌微笑道：「乾坤大挪移重在牽引挪移、激發潛力，你悟性極佳，定能駕馭自如！」"
+    }
   }
 ];
 
@@ -1171,13 +1293,63 @@ const QUEST_TEMPLATES = [
     reward: { money: 110, fame: 55, exp: 80, art: "玉女劍法" },
     successText: "你身法靈動攀上崖縫取得秘錄，其中竟夾帶《玉女劍法》清雅劍譜！",
     failText: "崖壁陡峭難行，你小心退回，仍得些許實戰經驗（修為+35）。"
+  },
+  {
+    id: "q_wujue_huashan_relic",
+    title: "【華山五絕】重陽宮遺篇・先天功與全真秘要",
+    desc: "華山論劍後五絕各據一方，終南山重陽宮前卻有異人徘徊，欲尋王重陽遺留的先天真氣秘要。",
+    type: "stat",
+    reqStat: { int: 14 },
+    reward: { money: 95, fame: 55, exp: 75, art: "先天功" },
+    successText: "你以深厚悟性參透重陽宮石刻心法，領悟《先天功》生生不息之奧秘！",
+    failText: "重陽真氣玄妙高深，你暫且記下心法脈絡，待日再參詳（修為+30）。"
+  },
+  {
+    id: "q_tianlong_juxianzhuang_aid",
+    title: "【天龍八部】聚賢莊風雲・護衛喬峰突圍",
+    desc: "聚賢莊群雄激憤，喬峰為救阿朱獨自飲下絕交酒迎戰群雄。你若出手相助，必將捲入天龍江湖最驚心動魄的一役。",
+    type: "combat",
+    reqPower: 150,
+    reward: { money: 90, fame: 60, karma: 30, art: "凌波微步" },
+    successText: "你在聚賢莊外身法如鬼魅般游走牽制，助喬峰殺出重圍，更從秘道殘卷中悟得《凌波微步》！",
+    failText: "聚賢莊群雄圍攻甚急，你護住傷者後撤出莊外，卻也見識了喬峰蓋世豪情（修為+35）。"
+  },
+  {
+    id: "q_luxiaofeng_zijin_duel",
+    title: "【陸小鳳傳奇】紫禁之巔・白雲與飛仙之秘",
+    desc: "月圓之夜，紫禁城太和殿飛簷之上，葉孤城與西門吹雪之約牽動天下群俠。陸小鳳請你暗中查探刺客與機關線索。",
+    type: "stat",
+    reqStat: { agi: 15 },
+    reward: { money: 115, fame: 65, exp: 85, art: "鳳舞九天" },
+    successText: "你憑藉絕佳身法掠過宮牆瓦礫，拆穿暗中佈局，更在身法對決中悟出《鳳舞九天》之靈動！",
+    failText: "紫禁宮禁森嚴，你險些觸動暗哨，悄然退回（修為+35）。"
+  },
+  {
+    id: "q_xiakexing_laba_congee",
+    title: "【俠客行】賞善罰惡令・臘八粥與石壁參悟",
+    desc: "賞善罰惡二使持銅牌現身中原，邀請武林高手赴俠客島喝臘八粥、觀摩石壁武功。此行凶險莫測，唯有根基紮實者方能全身而退。",
+    type: "stat",
+    reqStat: { con: 14 },
+    reward: { money: 100, fame: 65, exp: 85, art: "小無相功" },
+    successText: "你在俠客島石壁前靜心凝氣，不拘泥招式形相，竟從真氣流轉中悟出《小無相功》！",
+    failText: "石壁武功變幻萬千，你一時氣血翻湧，運功調息後方得平復（修為+35）。"
+  },
+  {
+    id: "q_yitian_guangmingding_rescue",
+    title: "【倚天屠龍】光明頂秘道・明教聖火與乾坤心法",
+    desc: "六大派圍攻光明頂，明教危在旦夕。張無忌深入密道尋求轉機，你受託於密道石室中查探前人留下的乾坤心法與屠龍線索。",
+    type: "combat",
+    reqPower: 160,
+    reward: { money: 105, fame: 65, karma: 25, art: "乾坤大挪移" },
+    successText: "你在光明頂密道擊退來犯高手，於石室羊皮卷中參悟《乾坤大挪移》牽引挪移之妙！",
+    failText: "密道機關重重，你小心避開暗箭後退回，仍有所獲（修為+35）。"
   }
 ];
 
 let state = null;
 const WUXIA_SAVE_KEY = "jianghu_menghualu_autosave_v7";
 const WUXIA_LEGACY_KEY = "jianghu_menghualu_legacy_v1";
-const WUXIA_APP_VERSION = "v12.1-combat-martial-ui";
+const WUXIA_APP_VERSION = "v12.3-jingu-wujue-tianlong-luxiaofeng-xiakexing-yitian";
 const WUXIA_VER_KEY = "jianghu_menghualu_seen_ver_v1";
 
 function checkAndNotifyAppUpdate() {
@@ -1355,6 +1527,7 @@ function loadWuxiaState() {
       sect: typeof st.sect === "string" ? st.sect : "無門無派",
       sectId: st.sectId || null,
       master: typeof st.master === "string" ? st.master : "尚無師父",
+      passedMentorTrials: st.passedMentorTrials && typeof st.passedMentorTrials === "object" ? st.passedMentorTrials : {},
       weapon: typeof st.weapon === "string" && st.weapon ? st.weapon : "凡鐵長劍",
       innerWound: Boolean(st.innerWound),
       activeNeigong: typeof st.activeNeigong === "string" ? st.activeNeigong : null,
@@ -1551,6 +1724,7 @@ function startGame() {
     sect: "無門無派",
     sectId: null,
     master: "尚無師父",
+    passedMentorTrials: {},
     weapon: "凡鐵長劍",
     innerWound: false,
     activeNeigong: origin.neigong,
@@ -2134,18 +2308,29 @@ const ITEM_CATALOG = {
   },
   "斷腸草": {
     cat: "material", price: 50, sellPrice: 25, icon: "🌱",
-    desc: "絕情谷奇草，可用於完成委託、煉藥或增進根骨氣血（+35 氣血）。",
+    desc: "絕情谷奇草，可用於完成委託、煉藥，或於戰鬥中淬毒破敵（造成 38 點毒性傷害）。",
     use: () => {
+      if (state.battle) {
+        const poisonDmg = 38 + Math.floor((state.stats.int || 10) * 0.8);
+        state.battle.hp = Math.max(0, state.battle.hp - poisonDmg);
+        addLog(`<span class="log-highlight">你擲出【斷腸草】汁液淬入招式，對【${state.battle.name}】造成 ${poisonDmg} 點毒性傷害！</span>`);
+        return true;
+      }
       state.hp = Math.min(state.maxHp, state.hp + 35);
-      addLog(`你嚼服少許【斷腸草】嫩葉，氣血恢復 35 點（留作委託交付效果更佳）。`);
+      addLog(`你嚼服少許【斷腸草】嫩葉，氣血恢復 35 點（留作委託交付或戰鬥淬毒亦佳）。`);
       return true;
     }
   },
   "魚腸古劍": {
     cat: "material", price: 75, sellPrice: 40, icon: "🗡️",
-    desc: "藏劍山莊遺失的古劍，可交還委託或作為兵器典藏。",
+    desc: "藏劍山莊遺失的古劍，使用後可收入兵器典藏（解鎖佩掛「君子淑女劍」）並提升內力 25 點。",
     use: () => {
-      equipWeapon("君子淑女劍");
+      ensureInventoryStore();
+      if (!state.ownedWeapons.includes("君子淑女劍")) {
+        state.ownedWeapons.push("君子淑女劍");
+      }
+      state.mp = Math.min(state.maxMp, state.mp + 25);
+      addLog(`<span class="log-success">你參悟【魚腸古劍】劍意，解鎖兵器「君子淑女劍」並回復 25 點內力！</span>`);
       return true;
     }
   }
@@ -2469,12 +2654,22 @@ function gainArtMasteryFromCombat(artName, amount = 22) {
 }
 
 function rollEnemyLoot(enemyName = "") {
+  const luk = state.stats.luk || 10;
   const dropPool = ["金創藥", "玉露還神丹", "寒鐵殘片", "斷腸草", "太白悟道茶", "五福聚寶玉"];
   const picked = dropPool[Math.floor(Math.random() * dropPool.length)];
-  const silver = 15 + Math.floor(Math.random() * 25);
+  const luckSilverBonus = Math.floor(Math.max(0, luk - 10) * 1.5);
+  const silver = 15 + Math.floor(Math.random() * 25) + luckSilverBonus;
   state.money += silver;
-  addLog(`戰後你於【${enemyName || "敵手"}】遺落行囊中搜得 <span class="log-highlight">${silver} 兩</span>銀子。`);
+  addLog(`戰後你於【${enemyName || "敵手"}】遺落行囊中搜得 <span class="log-highlight">${silver} 兩</span>銀子${luckSilverBonus > 0 ? `（福緣加成 +${luckSilverBonus} 兩）` : ""}。`);
   addItemToBag(picked, 1);
+
+  const bonusDropChance = Math.min(0.45, 0.12 + Math.max(0, luk - 10) * 0.015);
+  if (Math.random() < bonusDropChance) {
+    const rarePool = ["玉露還神丹", "太白悟道茶", "五福聚寶玉", "寒鐵殘片"];
+    const extraItem = rarePool[Math.floor(Math.random() * rarePool.length)];
+    addItemToBag(extraItem, 1);
+  }
+
   if (Math.random() < 0.25) {
     const statKeys = ["str", "agi", "con", "int", "luk"];
     const statLabels = { str: "臂力", agi: "身法", con: "根骨", int: "悟性", luk: "福緣" };
@@ -2757,13 +2952,21 @@ function renderCombatActions() {
   btnGuard.onclick = () => executeBattleTurn({ mode: "guard" });
   btnGrid.appendChild(btnGuard);
 
-  const hasHealItem = state.inventory && (state.inventory["金創藥"] > 0 || state.inventory["大還丹"] > 0 || state.inventory["玉露還神丹"] > 0);
-  if (hasHealItem) {
+  const hasCombatItem = state.inventory && (
+    state.inventory["金創藥"] > 0 ||
+    state.inventory["大還丹"] > 0 ||
+    state.inventory["玉露還神丹"] > 0 ||
+    state.inventory["斷腸草"] > 0
+  );
+  if (hasCombatItem) {
     const btnPill = document.createElement("button");
     btnPill.type = "button";
     btnPill.className = "btn-quest";
-    const pillName = state.inventory["玉露還神丹"] > 0 ? "玉露還神丹" : (state.inventory["大還丹"] > 0 ? "大還丹" : "金創藥");
-    btnPill.innerText = `💊 服用【${pillName}】穩住氣息`;
+    const pillName = state.inventory["玉露還神丹"] > 0 ? "玉露還神丹"
+      : (state.inventory["大還丹"] > 0 ? "大還丹"
+      : (state.inventory["金創藥"] > 0 ? "金創藥" : "斷腸草"));
+    const prefixIcon = pillName === "斷腸草" ? "🌱 擲出" : "💊 服用";
+    btnPill.innerText = `${prefixIcon}【${pillName}】`;
     btnPill.onclick = () => {
       if (typeof useBagItem === "function") useBagItem(pillName);
       renderCombatActions();
@@ -2774,12 +2977,7 @@ function renderCombatActions() {
   const btnFlee = document.createElement("button");
   btnFlee.type = "button";
   btnFlee.innerText = "💨 施展輕功撤退";
-  btnFlee.onclick = () => {
-    addLog(`你身形一晃，借勢抽身退出了與【${b.name}】的交鋒。`);
-    state.battle = null;
-    state.inEvent = false;
-    nextTurn();
-  };
+  btnFlee.onclick = () => executeBattleTurn({ mode: "flee" });
   btnGrid.appendChild(btnFlee);
 }
 
@@ -2788,57 +2986,96 @@ function executeBattleTurn(action) {
   if (!b) return;
 
   b.guarding = false;
-  let dodgeChance = Math.min(0.35, 0.05 + (state.stats.agi - 10) * 0.015);
-  let mpRegenOnHit = 4;
+  const luk = state.stats.luk || 10;
+  const agi = state.stats.agi || 10;
+  const con = state.stats.con || 10;
+  const ngEff = getActiveNeigongCombatEffect();
+
+  let dodgeChance = Math.min(0.45, 0.05 + (agi - 10) * 0.016 + ngEff.dodgeAdd);
+  let critChance = Math.min(0.55, 0.06 + Math.max(0, luk - 10) * 0.018 + (agi - 10) * 0.005);
+  let mpRegenOnHit = 4 + ngEff.mpRegenAdd;
 
   if (action.mode === "art") {
     const aObj = state.arts.find(x => x.name === action.artName) || { level: 1 };
     const info = MARTIAL_ARTS[action.artName] || { power: 20, type: "武學" };
+    const wepEff = getWeaponCombatEffect(info.type);
+    critChance = Math.min(0.65, critChance + wepEff.critAdd);
+
     state.mp = Math.max(0, state.mp - (action.mpCost || 0));
     const synBonus = getActiveSynergies().reduce((acc, s) => acc + s.bonus * 0.22, 0);
     const compBonus = state.companions.reduce((acc, c) => acc + c.powerBonus * 0.25, 0);
-    const wepBonus = (WEAPONS[state.weapon] ? WEAPONS[state.weapon].power : 0) * 0.85;
+    const wepBonus = (WEAPONS[state.weapon] ? WEAPONS[state.weapon].power : 0) * 0.85 + wepEff.dmgAdd;
 
     let styleMult = 1.0;
     let styleNote = "";
     if (info.type === "拳掌" || info.type === "指法") {
       styleMult = 1.12;
       styleNote = "勁透經脈，破防凌厲";
-    } else if (info.type === "劍法" || info.type === "刀法" || info.type === "槍法" || info.type === "棍棒") {
+    } else if (["劍法", "刀法", "槍法", "棍棒", "暗器", "奇門"].includes(info.type)) {
       styleMult = 1.08;
       styleNote = "兵鋒銳利，攻勢壓制";
     } else if (info.type === "輕功") {
       styleMult = 0.95;
-      dodgeChance = Math.min(0.5, dodgeChance + 0.18);
+      dodgeChance = Math.min(0.58, dodgeChance + 0.18);
       styleNote = "身形飄忽，閃避大增";
     } else {
       styleMult = 1.04;
-      mpRegenOnHit = 9;
+      mpRegenOnHit += 5;
       styleNote = "氣機流轉，聚氣回內";
     }
 
-    const statFactor = (info.type === "拳掌" || info.type === "指法") ? (state.stats.str * 1.45 + state.stats.int * 0.35) :
-      (info.type === "劍法" || info.type === "刀法" || info.type === "槍法" || info.type === "棍棒") ? (state.stats.str * 1.05 + state.stats.agi * 0.8) :
-      (state.stats.int * 1.35 + state.stats.agi * 0.85);
+    const statFactor = (info.type === "拳掌" || info.type === "指法")
+      ? (state.stats.str * 1.45 + state.stats.int * 0.35 + luk * 0.15)
+      : (["劍法", "刀法", "槍法", "棍棒", "暗器", "奇門"].includes(info.type))
+        ? (state.stats.str * 1.05 + agi * 0.8 + luk * 0.15)
+        : (state.stats.int * 1.35 + agi * 0.85 + luk * 0.15);
+
     const woundMult = state.innerWound ? 0.85 : 1.0;
     const randJitter = 0.88 + Math.random() * 0.26;
-    const playerDmg = Math.max(12, Math.floor((info.power * (0.7 + aObj.level * 0.22) + statFactor + wepBonus + synBonus + compBonus) * styleMult * woundMult * randJitter));
+    const isCrit = Math.random() < critChance;
+    const critMult = isCrit ? 1.45 : 1.0;
+
+    const playerDmg = Math.max(
+      12,
+      Math.floor((info.power * (0.7 + aObj.level * 0.22) + statFactor + wepBonus + synBonus + compBonus) * styleMult * ngEff.dmgMult * woundMult * randJitter * critMult)
+    );
     b.hp = Math.max(0, b.hp - playerDmg);
     state.mp = Math.min(state.maxMp, state.mp + mpRegenOnHit);
-    addLog(`你運起【${action.artName}】（${styleNote}），對【${b.name}】造成 <span class="log-highlight">${playerDmg}</span> 點傷害（調息回內 +${mpRegenOnHit}）。`);
+
+    if (ngEff.hpRegenAdd > 0) {
+      const beforeHp = state.hp;
+      state.hp = Math.min(state.maxHp, state.hp + ngEff.hpRegenAdd);
+      if (state.hp > beforeHp) {
+        addLog(`<span class="log-success">【${ngEff.label}】心法護體，氣血回升 +${state.hp - beforeHp}。</span>`);
+      }
+    }
+
+    const critTag = isCrit ? ` <span class="log-success">【要害暴擊！】</span>` : "";
+    addLog(`你運起【${action.artName}】${wepEff.note}（${styleNote}），對【${b.name}】造成 <span class="log-highlight">${playerDmg}</span> 點傷害${critTag}（調息回內 +${mpRegenOnHit}）。`);
     gainArtMasteryFromCombat(action.artName, 24);
 
-    if (b.hp > 0 && Array.isArray(state.companions) && state.companions.length > 0 && Math.random() < 0.35) {
+    if (b.hp > 0 && Array.isArray(state.companions) && state.companions.length > 0 && Math.random() < (0.35 + Math.min(0.15, luk * 0.005))) {
       const ally = state.companions[Math.floor(Math.random() * state.companions.length)];
-      const allyDmg = Math.max(8, Math.floor((ally.powerBonus || 15) * 0.9 + state.stats.luk * 0.4));
+      const allyDmg = Math.max(8, Math.floor((ally.powerBonus || 15) * 0.9 + luk * 0.5));
       b.hp = Math.max(0, b.hp - allyDmg);
       addLog(`<span class="log-chain">【知己照應】${ally.name}自側翼掠出策應，對【${b.name}】追加 <span class="log-highlight">${allyDmg}</span> 點傷害！</span>`);
     }
   } else if (action.mode === "guard") {
     b.guarding = true;
-    dodgeChance = Math.min(0.55, dodgeChance + 0.15);
-    state.mp = Math.min(state.maxMp, state.mp + 14);
-    addLog(`你屏息凝神，以守為攻，內力回復 14 點並準備卸去來勢。`);
+    dodgeChance = Math.min(0.62, dodgeChance + 0.16);
+    const guardMp = 14 + Math.floor(ngEff.mpRegenAdd * 0.5);
+    state.mp = Math.min(state.maxMp, state.mp + guardMp);
+    addLog(`你屏息凝神，以守為攻，內力回復 ${guardMp} 點並準備卸去來勢。`);
+  } else if (action.mode === "flee") {
+    const fleeChance = Math.min(0.95, Math.max(0.35, 0.62 + (agi - 10) * 0.02 + (luk - 10) * 0.01));
+    if (Math.random() < fleeChance) {
+      addLog(`你身形一晃，施展輕功借勢抽身退出了與【${b.name}】的交鋒。`);
+      state.battle = null;
+      state.inEvent = false;
+      nextTurn();
+      return;
+    }
+    addLog(`<span class="log-danger">你欲施展輕功撤退，卻被【${b.name}】搶步攔下，未能順利脫身！</span>`);
   }
 
   if (b.hp <= 0) {
@@ -2862,7 +3099,7 @@ function executeBattleTurn(action) {
   if (Math.random() < dodgeChance) {
     addLog(`<span class="log-success">【身法閃避】你足尖一點如輕煙掠開，【${b.name}】的攻勢落了空！</span>`);
   } else {
-    const rawEnemyDmg = Math.max(8, Math.floor(b.atk * (0.85 + Math.random() * 0.3) - state.stats.con * 0.65));
+    const rawEnemyDmg = Math.max(8, Math.floor((b.atk * (0.85 + Math.random() * 0.3) - con * 0.65) * Math.max(0.65, ngEff.enemyDmgMult)));
     const finalEnemyDmg = b.guarding ? Math.max(4, Math.floor(rawEnemyDmg * 0.42)) : rawEnemyDmg;
     state.hp = Math.max(0, state.hp - finalEnemyDmg);
     addLog(`【${b.name}】趁勢出招，對你造成 <span class="log-danger">${finalEnemyDmg}</span> 點傷害（剩餘氣血 ${state.hp}/${state.maxHp}）。`);
@@ -2889,44 +3126,84 @@ function advanceActiveQuest() {
   if (!q) return false;
   q.progress = (q.progress || 0) + 1;
   const targetSteps = q.targetSteps || 2;
+  const enemyCfg = q.enemy || (typeof QUEST_ENEMY_MAP !== "undefined" && QUEST_ENEMY_MAP[q.id]) || {
+    name: "江湖截道強敵",
+    title: "武林高手",
+    hp: 130 + (q.reqPower || 100) * 0.55,
+    atk: 22 + Math.floor((q.reqPower || 100) / 12),
+    scoutText: "前方險地暗藏殺機，強敵已現身攔路！"
+  };
+
   if (q.progress < targetSteps) {
-    const nextStageHint = q.enemy ? `下一步將迎戰守關強敵【${q.enemy.name}】` : "下一步即可結算委託回報";
-    addLog(`你循著線索奔走查探，任務進度推進至 <strong>${q.progress}/${targetSteps}</strong>（${nextStageHint}）。`, `任務進行中・${q.title}`);
+    const scoutLine = enemyCfg.scoutText || "你循著委託線索深入查探，已摸清敵蹤與地形。";
+    addLog(
+      `${scoutLine} 任務進度推進至 <strong>${q.progress}/${targetSteps}</strong>（下一步將與【${enemyCfg.title} ${enemyCfg.name}】正面交鋒並結算委託）。`,
+      `任務查探・${q.title}`
+    );
     return true;
   }
-  if (q.enemy && calcCombatPower() < (q.reqPower || 120) * 1.45) {
-    const finishedQ = q;
-    state.activeQuest = null;
-    startCombat({
-      name: q.enemy.name,
-      title: q.enemy.title,
-      hp: q.enemy.hp,
-      atk: q.enemy.atk,
-      onWin: () => completeQuestReward(finishedQ),
-      onLose: () => {
-        addLog(`<span class="log-danger">你在【${finishedQ.title}】最後關頭未能制勝，任務暫且受挫。</span>`);
-        gainExp(15);
-      }
-    });
-    return "battle";
-  }
+
   const finishedQ = q;
-  state.activeQuest = null;
-  completeQuestReward(finishedQ);
-  return true;
+  const enemyHp = Math.max(95, Math.round(enemyCfg.hp || (125 + (finishedQ.reqPower || 100) * 0.55)));
+  const enemyAtk = Math.max(18, Math.round(enemyCfg.atk || (21 + Math.floor((finishedQ.reqPower || 100) / 12))));
+  addLog(
+    `⚔️ <strong>【委託決戰・${finishedQ.title}】</strong>你迎上了守關強敵【${enemyCfg.title} ${enemyCfg.name}】，唯有擊敗對手方能圓滿完成此番委託！`,
+    `任務交鋒・${finishedQ.title}`
+  );
+  startCombat({
+    name: enemyCfg.name,
+    title: enemyCfg.title,
+    hp: enemyHp,
+    atk: enemyAtk,
+    onWin: () => {
+      if (state.activeQuest && state.activeQuest.id === finishedQ.id) {
+        state.activeQuest = null;
+      }
+      completeQuestReward(finishedQ);
+      const nextPending = state.quests.find(x => !x.done);
+      if (nextPending) {
+        state.activeQuest = nextPending;
+        addLog(`<span class="log-quest">【任務銜接】</span>已自動將委託【${nextPending.title}】設為當前推進目標。`);
+      }
+      updateUI();
+      renderMainActions();
+    },
+    onLose: () => {
+      finishedQ.progress = Math.max(1, (finishedQ.targetSteps || 2) - 1);
+      if (!state.activeQuest) state.activeQuest = finishedQ;
+      addLog(
+        `<span class="log-danger">你在【${finishedQ.title}】與【${enemyCfg.name}】交鋒時落居下風，委託進度保留於 ${finishedQ.progress}/${finishedQ.targetSteps || 2}。調息整頓後可再次迎戰！</span>`
+      );
+      gainExp(15);
+      updateUI();
+      renderMainActions();
+    }
+  });
+  return "battle";
 }
 
 function completeQuestReward(q) {
   const existing = state.quests.find(x => x.id === q.id);
-  if (existing) existing.done = true;
-  else state.quests.push({ ...q, done: true });
+  if (existing) {
+    existing.done = true;
+    existing.progress = existing.targetSteps || 2;
+  } else {
+    state.quests.push({ ...q, done: true, progress: q.targetSteps || 2 });
+  }
+  if (q && q.id) {
+    if (!state.passedMentorTrials || typeof state.passedMentorTrials !== "object") state.passedMentorTrials = {};
+    state.passedMentorTrials[q.id] = true;
+  }
   const r = q.reward || {};
   const rewardSummary = [];
   if (r.money) { state.money += r.money; rewardSummary.push(`銀兩+${r.money}`); }
   if (r.fame) { state.fame += r.fame; rewardSummary.push(`聲望+${r.fame}`); }
   if (r.karma) { state.karma += r.karma; rewardSummary.push(`俠義${r.karma >= 0 ? "+" : ""}${r.karma}`); }
   if (r.exp) { gainExp(r.exp); rewardSummary.push(`修為+${r.exp}`); }
-  if (r.art) { learnMartialArt(r.art); rewardSummary.push(`武學【${r.art}】`); }
+  if (r.art) {
+    gainOrUnlockMartialArt(r.art, "委託秘傳機緣：");
+    rewardSummary.push(`武學機緣【${r.art}】`);
+  }
   if (r.weapon) { equipWeapon(r.weapon); rewardSummary.push(`神兵【${r.weapon}】`); }
   if (r.companion) {
     addCompanion(r.companion.name, r.companion.title, r.companion.desc, r.companion.power);
@@ -2936,6 +3213,42 @@ function completeQuestReward(q) {
     ? `<div style="font-size:0.8rem; color:#8fd3bc; margin-top:4px;">【委託收穫】${rewardSummary.join("、")}</div>`
     : "";
   addLog(`<span class="log-success">${q.successText}</span>${sumHtml}`, `任務圓滿・${q.title}`);
+}
+
+function getArtPrereqAndSourceHtml(artName) {
+  const info = MARTIAL_ARTS[artName];
+  if (!info) return "";
+  const comp = (typeof COMPREHENSIVE_ART_PREREQS !== "undefined") ? COMPREHENSIVE_ART_PREREQS[artName] : null;
+  const chain = (typeof ART_PROGRESSION_CHAIN !== "undefined") ? ART_PROGRESSION_CHAIN[artName] : null;
+  const trial = (typeof ART_MASTERY_REQS !== "undefined") ? ART_MASTERY_REQS[artName] : null;
+  const sourceText = (typeof ART_SOURCE_GUIDE !== "undefined" && ART_SOURCE_GUIDE[artName])
+    ? ART_SOURCE_GUIDE[artName]
+    : "可透過江湖奇遇、門派歷練、懸賞委託或武道殘頁探索取得。";
+
+  const prereqArt = (comp && comp.prereqArt) || (chain && chain.prereqArt) || null;
+  const minLvl = (comp && comp.minPrereqLvl) || (chain && chain.minPrereqLvl) || 1;
+  const minPower = Math.max((comp && comp.minPower) || 0, (trial && trial.minPower) || 0);
+  const minFame = Math.max((comp && comp.minFame) || 0, (trial && trial.minFame) || 0);
+  const needFrag = Math.max((comp && comp.fragmentsNeeded) || 0, (trial && trial.fragmentsNeeded) || 0);
+
+  let reqParts = [];
+  if (prereqArt) {
+    const ownedPre = state && state.arts ? state.arts.find(a => a.name === prereqArt) : null;
+    const ok = ownedPre && ownedPre.level >= minLvl;
+    const stageStr = typeof formatArtStage === "function" ? formatArtStage(minLvl) : `第${minLvl}重`;
+    reqParts.push(`<span style="color:${ok ? '#8fd3bc' : '#f78c6c'};">前置武學：${prereqArt}（${stageStr}）${ok ? '✔' : '未達'}</span>`);
+  } else if (info.tier !== "basic") {
+    reqParts.push(`<span style="color:#c9a050;">前置武學：無特定招式前置</span>`);
+  }
+  if (minPower > 0) reqParts.push(`戰力≥${minPower}`);
+  if (minFame > 0) reqParts.push(`聲望≥${minFame}`);
+  if (needFrag > 0) {
+    const haveFrag = (state && state.scrollFragments && state.scrollFragments[artName]) || 0;
+    reqParts.push(`秘笈殘頁 ${haveFrag}/${needFrag}`);
+  }
+
+  const reqLine = reqParts.length > 0 ? `<div class="martial-meta" style="color:#d8cbb8;">修煉門檻：${reqParts.join(" ｜ ")}</div>` : "";
+  return `${reqLine}<div class="martial-meta" style="color:#9ec5b8;">取得途徑：${sourceText}</div>`;
 }
 
 function openScrollModal(initialTab) {
@@ -2956,7 +3269,7 @@ function openScrollModal(initialTab) {
           <div class="tab-btn" id="scroll-tab-synergy" onclick="switchScrollTab('synergy')">武學羈絆</div>
           <div class="tab-btn" id="scroll-tab-codex" onclick="switchScrollTab('codex')">武學與神兵圖鑑</div>
         </div>
-        <div id="scroll-content-body" style="max-height:62vh; overflow-y:auto; font-size:0.86rem; line-height:1.65;"></div>
+        <div id="scroll-content-body" style="max-height:62vh; overflow-y:auto;"></div>
       </div>
     `;
     document.body.appendChild(modal);
@@ -2964,12 +3277,11 @@ function openScrollModal(initialTab) {
   modal.style.display = "flex";
   switchScrollTab(initialTab || "board");
 }
-window.openScrollModal = openScrollModal;
-
 function closeScrollModal() {
   const modal = document.getElementById("jianghu-scroll-modal");
   if (modal) modal.style.display = "none";
 }
+window.openScrollModal = openScrollModal;
 window.closeScrollModal = closeScrollModal;
 
 function switchScrollTab(tabName) {
@@ -3012,9 +3324,10 @@ function switchScrollTab(tabName) {
     const artRows = Object.keys(MARTIAL_ARTS).map(name => {
       const info = MARTIAL_ARTS[name];
       const own = learned.has(name);
-      return `<div class="martial-card" style="margin-bottom:5px; opacity:${own ? '1' : '0.78'};">
+      return `<div class="martial-card" style="margin-bottom:6px; border-color:${own ? '#4c7c6b' : '#362e27'}; opacity:${own ? '1' : '0.88'};">
         <div class="martial-header"><span>${own ? '✔' : '○'} ${name}</span><span>${TIER_INFO[info.tier].label}・${info.type}（威力 ${info.power}）</span></div>
         <div class="martial-meta">${info.desc}</div>
+        ${getArtPrereqAndSourceHtml(name)}
       </div>`;
     }).join("");
     const wepRows = Object.keys(WEAPONS).map(wName => {
@@ -3030,22 +3343,87 @@ function switchScrollTab(tabName) {
 }
 window.switchScrollTab = switchScrollTab;
 
+function openQuestBoardModal() {
+  if (!state) return;
+  const activeCount = state.quests.filter(q => !q.done).length;
+  const available = QUEST_TEMPLATES.filter(tpl => !state.quests.some(q => q.id === tpl.id));
+  const subGrid = document.getElementById("action-buttons");
+  const promptEl = document.getElementById("action-prompt");
+  if (!subGrid || !promptEl) return;
+  subGrid.innerHTML = "";
+  promptEl.innerText = `📜 江湖懸賞榜（進行中 ${activeCount}/3・可自行挑選想接的任務）：`;
+
+  if (available.length === 0) {
+    addLog("目前江湖懸賞榜上的委託皆已接取或圓滿結算。", "江湖懸賞榜");
+    renderMainActions();
+    return;
+  }
+
+  const pickList = available.slice(0, 5);
+  pickList.forEach(tpl => {
+    const eInfo = QUEST_ENEMY_MAP[tpl.id];
+    const rewardBits = [];
+    if (tpl.reward.money) rewardBits.push(`${tpl.reward.money}兩`);
+    if (tpl.reward.fame) rewardBits.push(`聲望+${tpl.reward.fame}`);
+    if (tpl.reward.art) rewardBits.push(`武學機緣【${tpl.reward.art}】`);
+    if (tpl.reward.weapon) rewardBits.push(`神兵【${tpl.reward.weapon}】`);
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-quest";
+    btn.disabled = activeCount >= 3;
+    btn.innerText = `📌 ${tpl.title}（戰力建議 ${tpl.reqPower || 80}・${eInfo ? `守關：${eInfo.name}` : "江湖考驗"}・${rewardBits.join("、")}）`;
+    btn.title = tpl.desc;
+    btn.onclick = () => {
+      if (state.quests.filter(q => !q.done).length >= 3) {
+        addLog(`<span class="log-danger">你同時進行中的委託已達上限（3 筆），請先完成現有任務。</span>`);
+        return;
+      }
+      const newQ = { ...tpl, done: false, progress: 0, targetSteps: tpl.targetSteps || 2, enemy: eInfo || tpl.enemy };
+      state.quests.push(newQ);
+      if (!state.activeQuest || state.activeQuest.done) {
+        state.activeQuest = newQ;
+      }
+      addLog(
+        `你自懸賞榜揭下委託：<span class="log-quest">${tpl.title}</span><br>` +
+        `<span style="font-size:0.84rem; color:#d8cbb8;">${tpl.desc}</span><br>` +
+        `<span style="font-size:0.82rem; color:#8fd3bc;">守關目標：${eInfo ? `${eInfo.title} ${eInfo.name}` : "江湖強敵"}｜獎勵：${rewardBits.join("、")}</span>`,
+        "接取委託"
+      );
+      nextTurn();
+    };
+    subGrid.appendChild(btn);
+  });
+
+  const backBtn = document.createElement("button");
+  backBtn.type = "button";
+  backBtn.innerText = "↩️ 返回江湖行動";
+  backBtn.onclick = () => renderMainActions();
+  subGrid.appendChild(backBtn);
+}
+window.openQuestBoardModal = openQuestBoardModal;
+
 function renderMainActions() {
   if (state.battle) {
     renderCombatActions();
     return;
   }
   state.inEvent = false;
+  if (!state.activeQuest || state.activeQuest.done) {
+    const nextQ = state.quests.find(q => !q.done);
+    if (nextQ) state.activeQuest = nextQ;
+  }
+
   const rumour = getSeasonRumour(state.turn);
   document.getElementById("action-prompt").innerText = `${rumour.text}${getCausalityRumour()}（${getTimeString(state.turn)}）`;
   const btnGrid = document.getElementById("action-buttons");
   btnGrid.innerHTML = "";
 
-  if (state.activeQuest) {
+  if (state.activeQuest && !state.activeQuest.done) {
     const btnStepQ = document.createElement("button");
     btnStepQ.type = "button";
     btnStepQ.className = "btn-quest";
-    const phaseLabel = ((state.activeQuest.progress || 0) + 1 >= (state.activeQuest.targetSteps || 2)) ? "決戰結算" : "查探線索";
+    const phaseLabel = ((state.activeQuest.progress || 0) + 1 >= (state.activeQuest.targetSteps || 2)) ? "迎戰結算" : "查探線索";
     btnStepQ.innerText = `⚔️ 推進任務[${phaseLabel}]：${state.activeQuest.title}（${state.activeQuest.progress || 0}/${state.activeQuest.targetSteps || 2}）`;
     btnStepQ.onclick = () => {
       const res = advanceActiveQuest();
@@ -3054,6 +3432,13 @@ function renderMainActions() {
       }
     };
     btnGrid.appendChild(btnStepQ);
+  } else {
+    const btnPickQ = document.createElement("button");
+    btnPickQ.type = "button";
+    btnPickQ.className = "btn-quest";
+    btnPickQ.innerText = "📜 挑選江湖懸賞任務（自由選接）";
+    btnPickQ.onclick = () => openQuestBoardModal();
+    btnGrid.appendChild(btnPickQ);
   }
 
   const curStam = Number.isFinite(Number(state.stamina)) ? state.stamina : 3;
@@ -3108,171 +3493,43 @@ function renderMainActions() {
         `「江湖路遠，你來得正好。」${m.name}目光落在你身上，神色微動，「若想領教【${m.art}】，可先聽我一言……」`,
         `名宿現身・${m.name}`
       );
-      const subGrid = document.getElementById("action-buttons");
-      subGrid.innerHTML = "";
-      document.getElementById("action-prompt").innerText = `你要與名宿 ${m.name} 如何交流？`;
-
-      const bTalk = document.createElement("button");
-      bTalk.type = "button";
-      bTalk.innerText = `💬 與【${m.name}】深談江湖與武道`;
-      bTalk.onclick = () => {
-        gainExp(18);
-        addLog(
-          `你與${m.name}對坐暢談武學與世情。${m.name}道：「招式有盡，人心無涯；你若能守住本心，刀劍自然有靈。」（修為+18）`,
-          `論道・${m.name}`
-        );
-        if (!state.companions.some(c => c.name === m.name) && state.fame >= 35) {
-          addCompanion(m.name, m.title, `名宿${m.name}相伴，武道見識卓絕`, 24);
-        }
-        nextTurn();
-      };
-      subGrid.appendChild(bTalk);
-
-      const bQuest = document.createElement("button");
-      bQuest.type = "button";
-      bQuest.className = "btn-primary";
-      bQuest.innerText = `📜 接取【${m.name}】考驗任務（可得【${m.art}】）`;
-      bQuest.onclick = () => {
-        if (state.activeQuest) {
-          addLog(`你目前已有進行中的任務【${state.activeQuest.title}】，請先完成它再接新考驗。`);
-          renderMainActions();
-          return;
-        }
-        state.activeQuest = {
-          id: m.trialQuest.id,
-          title: m.trialQuest.title,
-          desc: m.trialQuest.desc,
-          reqPower: m.trialQuest.reqPower || 120,
-          progress: 0,
-          targetSteps: 2,
-          enemy: {
-            name: `${m.name}試煉使者`,
-            title: "江湖強手",
-            hp: 110 + (m.trialQuest.reqPower || 120) * 0.6,
-            atk: 20 + Math.floor((m.trialQuest.reqPower || 120) / 10)
-          },
-          reward: { fame: 45, exp: 35, art: m.art, weapon: m.weapon },
-          successText: m.trialQuest.rewardText
-        };
-        addLog(`【${m.name}】交予你考驗：<strong>${m.trialQuest.desc}</strong><br>請透過「推進任務」完成查探與試煉！`, `接取任務・${m.name}`);
-        nextTurn();
-      };
-      subGrid.appendChild(bQuest);
-
-      const bSpar = document.createElement("button");
-      bSpar.type = "button";
-      bSpar.innerText = `⚔️ 向【${m.name}】門下護法切磋試手`;
-      bSpar.onclick = () => {
-        startCombat({
-          name: `${m.name}親傳護法`,
-          title: "武道高手",
-          hp: 135,
-          atk: 24,
-          onWin: () => {
-            gainExp(26);
-            state.fame += 20;
-            addLog(`${m.name}點頭笑道：「出手有章法，頗具火候！」（聲望+20，修為+26）`);
-          }
-        });
-      };
-      subGrid.appendChild(bSpar);
-
-      const bBanter = document.createElement("button");
-      bBanter.type = "button";
-      bBanter.className = "btn-chain";
-      bBanter.innerText = `🍶 與【${m.name}】拼酒猜拳・聽江湖秘聞`;
-      bBanter.onclick = () => {
-        const winDrink = (state.stats.luk + state.stats.con + Math.random() * 8) >= 22;
-        if (winDrink) {
-          const statKeys = ["str", "agi", "con", "int", "luk"];
-          const statLabels = { str: "臂力", agi: "身法", con: "根骨", int: "悟性", luk: "福緣" };
-          const sk = statKeys[Math.floor(Math.random() * statKeys.length)];
-          state.stats[sk] += 1;
-          state.money += 35;
-          state.fame += 15;
-          recalcMaxVitals(false);
-          const giftPool = ["太白悟道茶", "五福聚寶玉", "大還丹"];
-          addItemToBag(giftPool[Math.floor(Math.random() * giftPool.length)], 1);
-          addLog(`<span class="log-success">【酒局勝出】${m.name}大笑拍案：「痛快！這杯酒算你贏了！」你獲贈 35 兩銀子與奇珍，【${statLabels[sk]} +1】！</span>`, `名宿酒局・${m.name}`);
-        } else {
-          state.mp = Math.min(state.maxMp, state.mp + 20);
-          gainExp(22);
-          addLog(`${m.name}笑眯眯搖頭：「你這酒量與心思還得再磨一磨！」雖未贏下賭注，但聽得幾則江湖秘聞與心法要訣（修為+22）。`, `名宿論道・${m.name}`);
-        }
-        nextTurn();
-      };
-      subGrid.appendChild(bBanter);
-    } else if (roll < 0.82) {
-      const weaponKeys = Object.keys(WEAPONS).filter(k => k !== "凡鐵長劍");
-      const dropWep = weaponKeys[Math.floor(Math.random() * weaponKeys.length)];
+      renderMentorEncounterActions(m);
+    } else {
+      const m = MONSTERS[Math.floor(Math.random() * MONSTERS.length)];
+      const scale = 1 + Math.min(1.6, (state.turn - 1) * 0.045);
       startCombat({
-        name: "黑道煞星・鐵面判官",
-        title: "江湖惡寇",
-        hp: 125 + state.turn * 6,
-        atk: 22 + Math.min(25, Math.floor(state.turn * 1.2)),
+        name: m.name,
+        title: m.title,
+        hp: Math.round(m.hp * scale),
+        atk: Math.round(m.atk * scale),
         onWin: () => {
-          const lootMoney = 25 + Math.floor(Math.random() * 30);
-          state.money += lootMoney;
-          state.fame += 25;
-          gainExp(24);
-          addLog(`你擊退鐵面判官，搜得盤纏 ${lootMoney} 兩銀子！`);
-          if (Math.random() < 0.55) {
-            equipWeapon(dropWep);
+          const moneyGain = Math.round(m.money * (0.85 + Math.random() * 0.35));
+          const expGain = Math.round(m.exp * (0.9 + Math.random() * 0.3));
+          state.money += moneyGain;
+          state.fame += 8;
+          gainExp(expGain);
+          addLog(`你擊敗了【${m.name}】，搜得銀兩 ${moneyGain} 兩，修為提升 ${expGain} 點，江湖聲望 +8！`);
+          if (Math.random() < 0.22 && state.arts.length > 0) {
+            const targetArt = state.arts[Math.floor(Math.random() * state.arts.length)];
+            targetArt.mastery = Math.min(99, targetArt.mastery + 18);
+            addLog(`實戰印證招式，你對【${targetArt.name}】的熟練度提升了 18 點！`);
           }
         }
       });
-    } else {
-      const bonusMoney = 15 + Math.floor(Math.random() * 20);
-      state.money += bonusMoney;
-      gainExp(18);
-      if (!state.companions.some(c => c.name === "沈青衫") && Math.random() < 0.45) {
-        addCompanion("沈青衫", "游俠劍客", "行俠仗義，劍術靈動", 18);
-      }
-      state.stamina = Math.min(state.maxStamina || 3, (state.stamina || 0) + 1);
-      if (state.bottleneck) { state.bottleneck = false; state.exp = Math.min(state.maxExp - 1, state.exp + 12); }
-      addLog(`你在山道古廟助旅人解圍，獲贈盤纏 <span class="log-highlight">${bonusMoney} 兩</span>銀子與些許感悟（修神回復 1 點）。`);
-      nextTurn();
     }
   };
   btnGrid.appendChild(btnWander);
 
   const btnQuest = document.createElement("button");
   btnQuest.type = "button";
-  btnQuest.className = "btn-quest";
-  btnQuest.innerText = state.activeQuest ? "📜 查看委託進度" : "📜 接取江湖委託";
-  btnQuest.onclick = () => {
-    if (state.activeQuest) {
-      addLog(`目前進行中任務：<strong>${state.activeQuest.title}</strong>（進度 ${state.activeQuest.progress || 0}/${state.activeQuest.targetSteps || 2}）— ${state.activeQuest.desc}`);
-      return;
-    }
-    const available = QUEST_TEMPLATES.filter(qt => !state.quests.some(sq => sq.id === qt.id && sq.done));
-    const pool = available.length > 0 ? available : QUEST_TEMPLATES;
-    const picked = pool[Math.floor(Math.random() * pool.length)];
-    state.activeQuest = {
-      id: picked.id,
-      title: picked.title,
-      desc: picked.desc,
-      reqPower: picked.reqPower || 100,
-      progress: 0,
-      targetSteps: 2,
-      enemy: {
-        name: "截道幫眾頭目",
-        title: "江湖悍匪",
-        hp: 115,
-        atk: 21
-      },
-      reward: picked.reward,
-      successText: picked.successText
-    };
-    addLog(`你接下委託：<span class="log-quest">${picked.title}</span><br>${picked.desc}<br>請在主畫面點選「推進任務」完成委託！`);
-    updateUI();
-    saveWuxiaState("自動存檔");
-  };
+  const activeQuestCount = state.quests.filter(q => !q.done).length;
+  btnQuest.innerText = `📜 江湖懸賞榜（進行中 ${activeQuestCount}/3）`;
+  btnQuest.onclick = () => openQuestBoardModal();
   btnGrid.appendChild(btnQuest);
 
   const btnSect = document.createElement("button");
   btnSect.type = "button";
-  btnSect.innerText = state.sectId ? "🏯 門派請益" : "⛩️ 拜師入宗";
+  btnSect.innerText = state.sectId ? "🏯 門派請益（忠誠鎖定）" : "⛩️ 拜師入宗";
   btnSect.onclick = () => {
     if (!state.sectId) {
       const s = SECTS[Math.floor(Math.random() * SECTS.length)];
@@ -3282,7 +3539,7 @@ function renderMainActions() {
       );
       const subGrid = document.getElementById("action-buttons");
       subGrid.innerHTML = "";
-      document.getElementById("action-prompt").innerText = `你要向 ${s.master} 叩頭拜師嗎？`;
+      document.getElementById("action-prompt").innerText = `你要向 ${s.master} 叩頭拜師嗎？（註：一旦入派即立誓忠誠，不可隨意改換門派）`;
 
       const joinBtn = document.createElement("button");
       joinBtn.type = "button";
@@ -3301,8 +3558,8 @@ function renderMainActions() {
           state.sect = s.name;
           state.sectId = s.id;
           state.master = s.master;
-          addLog(`<span class="log-success">${s.master}欣然道：「善！今日起你便是我${s.name}門下弟子，切記不可辱沒門風。」</span>`);
-          learnMartialArt(s.arts[0], "師傅入門傳功：");
+          addLog(`<span class="log-success">${s.master}欣然道：「善！今日起你便是我${s.name}門下弟子，切記不可辱沒門風，亦不可背棄師門。」</span>`);
+          gainOrUnlockMartialArt(s.arts[0], "師傅入門傳功：");
           recordHistory(`【入主名門】你正式拜入${s.name}，師承${s.master}。`);
         } else {
           addLog(`<span class="log-danger">${s.master}搖頭道：「你目前火候尚淺，先在江湖歷練一番再來求道吧。」</span>`);
@@ -3317,6 +3574,13 @@ function renderMainActions() {
       backBtn.innerText = "↩️ 暫不入派，返回江湖";
       backBtn.onclick = () => renderMainActions();
       subGrid.appendChild(backBtn);
+    } else if (!state.sectId && state.master && state.master !== "尚無師父") {
+      const mObj = WANDERING_MASTERS.find(x => x.name === state.master) || { name: state.master, title: "武林名宿", art: "" };
+      addLog(
+        `你前往尋訪恩師<span class="log-highlight">【${mObj.title || "名宿"}】${mObj.name}</span>，恭敬行禮請益武道。`,
+        `師門請益・${mObj.name}`
+      );
+      renderMentorEncounterActions(mObj);
     } else {
       const s = SECTS.find(x => x.id === state.sectId);
       const mDlg = getCharacterDialogue(state.master, state.sect);
@@ -3327,7 +3591,7 @@ function renderMainActions() {
       );
       const nextArt = s ? s.arts.find(art => !state.arts.some(a => a.name === art)) : null;
       if (nextArt && calcCombatPower() >= 135) {
-        learnMartialArt(nextArt, `${state.master}見你根基已穩，特傳本門絕學：`);
+        gainOrUnlockMartialArt(nextArt, `${state.master}見你根基已穩，特傳本門絕學：`);
       } else {
         gainExp(22);
         addLog(`${state.master}親自拆解幾式攻防要訣，你頓覺受益良多（修為+22）。`);
@@ -3356,30 +3620,48 @@ function renderMainActions() {
       state.stamina = Math.min(state.maxStamina || 3, (state.stamina || 0) + 2);
       if (state.bottleneck) {
         state.bottleneck = false;
-        state.exp = Math.min(state.maxExp - 1, state.exp + 15);
-        addLog(`你在客棧安穩調息，氣血、內力與修神皆有所恢復，先前修為瓶頸亦隨之鬆動！`);
-      } else {
-        addLog(`你在客棧安穩調息，氣血與內力已完全恢復（修神回復 2 點）。`);
+        state.exp = Math.max(state.exp, state.expToNext);
+        checkRealmBreakthrough();
+        addLog(`<span class="log-success">【客棧悟道・破境】你在客棧安神靜心，一舉衝破先前修煉瓶頸，境界修為豁然開朗！</span>`);
       }
+      addLog(`你在客棧安睡調息，氣血與內力已完全恢復，修神回復 2 點（剩餘 ${state.stamina}/${state.maxStamina || 3}）。`);
       nextTurn();
     };
     subGrid.appendChild(bHeal);
 
-    const shopCandidates = ["君子淑女劍", "玄鐵重劍", "割鹿刀", "倚天劍", "秋水無痕劍"].filter(w => w !== state.weapon);
-    const chosenW = shopCandidates[Math.floor(Math.random() * shopCandidates.length)] || "玄鐵重劍";
-    const wCost = 70 + (WEAPONS[chosenW] ? WEAPONS[chosenW].power * 2 : 40);
-
-    const bBuyW = document.createElement("button");
-    bBuyW.type = "button";
-    bBuyW.disabled = state.money < wCost;
-    bBuyW.innerText = `🗡️ 購置神兵【${chosenW}】（${wCost}兩・戰力+${WEAPONS[chosenW]?.power || 20}）`;
-    bBuyW.onclick = () => {
-      if (state.money < wCost) return;
-      state.money -= wCost;
-      equipWeapon(chosenW);
-      nextTurn();
+    const bShop = document.createElement("button");
+    bShop.type = "button";
+    bShop.innerText = "🗡️ 挑選／鍛造江湖神兵";
+    bShop.onclick = () => {
+      const candidates = Object.keys(WEAPONS).filter(k => k !== "赤手空拳" && k !== state.weapon);
+      const picks = candidates.sort(() => Math.random() - 0.5).slice(0, 3);
+      const bGrid = document.getElementById("action-buttons");
+      bGrid.innerHTML = "";
+      document.getElementById("action-prompt").innerText = `兵鋪掌櫃擺出三件神兵（目前佩掛：${state.weapon}，銀兩：${state.money} 兩）：`;
+      picks.forEach(wName => {
+        const info = WEAPONS[wName];
+        const price = Math.max(35, info.power * 3);
+        const wBtn = document.createElement("button");
+        wBtn.type = "button";
+        wBtn.innerText = `🗡️ ${wName}（戰力+${info.power}・${price}兩）`;
+        wBtn.onclick = () => {
+          if (state.money < price) {
+            addLog(`<span class="log-danger">銀兩不足（需 ${price} 兩），掌櫃搖頭嘆道：「客官，神兵豈可空手而歸？」</span>`);
+            return;
+          }
+          state.money -= price;
+          equipWeapon(wName);
+          nextTurn();
+        };
+        bGrid.appendChild(wBtn);
+      });
+      const retBtn = document.createElement("button");
+      retBtn.type = "button";
+      retBtn.innerText = "↩️ 返回";
+      retBtn.onclick = () => renderMainActions();
+      bGrid.appendChild(retBtn);
     };
-    subGrid.appendChild(bBuyW);
+    subGrid.appendChild(bShop);
 
     const bBack = document.createElement("button");
     bBack.type = "button";
@@ -3389,58 +3671,67 @@ function renderMainActions() {
   };
   btnGrid.appendChild(btnRest);
 
-  ensureScrollFragmentsStore();
-  const fragEntries = Object.entries(state.scrollFragments).filter(([k, v]) => v > 0);
-  if (fragEntries.length > 0) {
-    const btnFrag = document.createElement("button");
-    btnFrag.type = "button";
-    btnFrag.className = "btn-chain";
-    btnFrag.innerText = `🧩 參悟絕學殘頁（${fragEntries.length} 項）`;
-    btnFrag.onclick = () => {
-      const subGrid = document.getElementById("action-buttons");
-      subGrid.innerHTML = "";
-      document.getElementById("action-prompt").innerText = "選擇要參悟或挑戰試煉的高級武學殘頁：";
-      fragEntries.forEach(([artName, cnt]) => {
-        const req = ART_MASTERY_REQS[artName] || { minPower: 150, minFame: 50, fragmentsNeeded: 2 };
-        const bItem = document.createElement("button");
-        bItem.type = "button";
-        bItem.className = "btn-primary";
-        const compInfo = COMPREHENSIVE_ART_PREREQS[artName];
-        const preName = compInfo && compInfo.prereqArt ? compInfo.prereqArt : null;
-        const needLvl = (compInfo && compInfo.minPrereqLvl) || 1;
-        const preObj = preName ? state.arts.find(a => a.name === preName) : null;
-        const preOk = !preName || (preObj && preObj.level >= needLvl);
-        const statOk = calcCombatPower() >= req.minPower && state.fame >= req.minFame && cnt >= req.fragmentsNeeded;
-        const readyTag = (preOk && statOk) ? "【可挑戰試煉】" : (!preOk ? `[差前置:${preName}]` : "[修為/殘頁未滿]");
-        bItem.innerText = `🧩 ${readyTag}【${artName}】殘頁 ${cnt}/${req.fragmentsNeeded}（戰力${req.minPower}・聲望${req.minFame}）`;
-        bItem.onclick = () => tryComprehendScrollArt(artName);
-        subGrid.appendChild(bItem);
-      });
-      const bBack = document.createElement("button");
-      bBack.type = "button";
-      bBack.innerText = "↩️ 返回";
-      bBack.onclick = () => renderMainActions();
-      subGrid.appendChild(bBack);
-    };
-    btnGrid.appendChild(btnFrag);
-  }
+  const btnDuel = document.createElement("button");
+  btnDuel.type = "button";
+  btnDuel.className = "btn-danger";
+  btnDuel.innerText = "⚡ 江湖踢館／奇遇挑戰";
+  btnDuel.onclick = () => {
+    const rivalPool = [
+      { name: "青城掌門・余滄海", title: "松風劍派", hp: 165, atk: 27, fame: 35, money: 55 },
+      { name: "金錢幫堂主・上官小仙", title: "金錢幫", hp: 185, atk: 30, fame: 45, money: 75 },
+      { name: "霹靂堂堂主・雷老虎", title: "川中霸主", hp: 175, atk: 29, fame: 40, money: 65 }
+    ];
+    const r = rivalPool[Math.floor(Math.random() * rivalPool.length)];
+    startCombat({
+      name: r.name,
+      title: r.title,
+      hp: r.hp,
+      atk: r.atk,
+      onWin: () => {
+        state.fame += r.fame;
+        state.money += r.money;
+        gainExp(32);
+        addLog(`<span class="log-success">你力壓【${r.title} ${r.name}】，威名遠播！獲得聲望 +${r.fame}、銀兩 +${r.money} 兩、修為 +32！</span>`);
+      }
+    });
+  };
+  btnGrid.appendChild(btnDuel);
 
-  if (typeof WulinExpansion !== "undefined") {
-    const btnTrial = document.createElement("button");
-    btnTrial.type = "button";
-    btnTrial.className = "btn-chain";
-    btnTrial.innerText = "🏮 入派考驗（非一鍵）";
-    btnTrial.onclick = () => WulinExpansion.openSectTrial();
-    btnGrid.appendChild(btnTrial);
+  const btnChain = document.createElement("button");
+  btnChain.type = "button";
+  btnChain.className = "btn-chain";
+  const readyChains = CHAIN_EVENTS.filter(c => !state.triggeredEvents[c.id] && c.unlockCond());
+  btnChain.innerText = readyChains.length > 0
+    ? `🔥 宿命續章（${readyChains.length} 篇章待啟）`
+    : "🔮 探尋宿命因果";
+  btnChain.onclick = () => {
+    if (readyChains.length > 0) {
+      triggerChainEvent(readyChains[0]);
+    } else {
+      const locked = CHAIN_EVENTS.filter(c => !state.triggeredEvents[c.id]);
+      if (locked.length === 0) {
+        addLog("你已圓滿走過所有宿命續章，江湖傳奇盡在掌握之中！");
+      } else {
+        addLog(`目前尚無滿足解鎖條件的宿命續章（剩餘 ${locked.length} 章）。多觸發江湖奇遇、提升俠義或聲望，宿命之線自會浮現。`);
+      }
+      renderMainActions();
+    }
+  };
+  btnGrid.appendChild(btnChain);
 
-    const btnChapter = document.createElement("button");
-    btnChapter.type = "button";
-    btnChapter.className = "btn-quest";
-    btnChapter.innerText = "📖 章回演義・同場互動";
-    btnChapter.onclick = () => WulinExpansion.startChapterStory();
-    btnGrid.appendChild(btnChapter);
+  const btnScroll = document.createElement("button");
+  btnScroll.type = "button";
+  btnScroll.className = "btn-scroll";
+  btnScroll.innerText = "📜 江湖卷軸";
+  btnScroll.onclick = () => openScrollModal("board");
+  btnGrid.appendChild(btnScroll);
+
+  if (typeof WulinExpansion !== "undefined" && typeof WulinExpansion.renderExtraActionButtons === "function") {
+    WulinExpansion.renderExtraActionButtons(btnGrid);
   }
 }
+
+
 
 const WulinExpansion = (() => {
   const SCHOOLS = {
@@ -3509,6 +3800,42 @@ const WulinExpansion = (() => {
         maverick: "無拘無束，倒有幾分接近『無招』的邊緣……可惜你還差得遠。",
         memory_saved: "……你曾助我一臂之力。劍道中人，恩怨分明。",
         memory_betrayed: "背信棄義之徒，不配與我拔劍。"
+      }
+    },
+    qiao_feng: {
+      name: "喬峰",
+      role: "契丹豪俠・前丐幫幫主",
+      color: "#e5b54f",
+      lines: {
+        righteous: "好兄弟！只要心懷磊落、不負蒼生，管他是宋人還是契丹人，喬某都敬你是條漢子！",
+        evil: "你手上血腥太重……喬某雖不懼戰，卻不願與濫殺無辜之輩為伍。",
+        maverick: "你行事不拘一格，倒有幾分塞外兒女的爽朗，只盼你莫要忘了本心。",
+        memory_saved: "聚賢莊與古道之恩，喬某銘記在心！今日有我喬峰在，誰也傷不了你分毫！",
+        memory_betrayed: "……你既選擇背信棄義，今日便各自保重吧。"
+      }
+    },
+    zhang_wuji: {
+      name: "張無忌",
+      role: "明教教主・九陽乾坤",
+      color: "#8ee0c5",
+      lines: {
+        righteous: "武功再高，若不能止干戈、救眾生，又有何用？你肯出手相助，無忌感激不盡。",
+        evil: "唉……怨怨相報何時了？你若執意走上殺戮之路，無忌也只能出手攔你。",
+        maverick: "你看似隨性，心中卻自有分寸，倒像是一位不受門戶拘束的奇人。",
+        memory_saved: "昔日相助之情，張無忌一直記著；只要用得著我，隨時開口！",
+        memory_betrayed: "你既已決意如此，無忌也不多言，日後江湖路上各自珍重。"
+      }
+    },
+    shi_potian: {
+      name: "石破天",
+      role: "俠客島奇俠・太玄真氣",
+      color: "#ffd166",
+      lines: {
+        righteous: "你這人真好！大家說要幫人，你就去幫人，我最喜歡跟你一起玩啦！",
+        evil: "咦？你身上好像有股冷冰冰的氣，打架會很痛吧？你別欺負好人就好……",
+        maverick: "你招式好奇怪喔，好像沒照著規矩走，可是又好厲害！",
+        memory_saved: "你以前幫過我！石破天記性雖然不好，但幫過我的人我一定記得！",
+        memory_betrayed: "嗯……你好像不太喜歡跟大家好好相處，那我先退開一點好了。"
       }
     }
   };
@@ -3595,6 +3922,31 @@ const WulinExpansion = (() => {
           failMsg: "護法一掌震退你：「就憑這點本事也敢放肆？滾！」"
         }
       ]
+    },
+    {
+      id: "xiake_dao_trial",
+      name: "俠客島論道",
+      master: "賞善罰惡使",
+      school: "heavy_martial",
+      art: "太玄經",
+      desc: "源自《俠客行》臘八粥與石壁蝌蚪文之試煉，不看門派出身，只看氣海是否渾厚、心境是否不被執念所困。",
+      trialPrompt: "使者舉起玄鐵銅牌：「臘八粥已溫好，石壁真氣激盪。你是以剛猛真氣硬撼，還是以空明心境順勢引導？」",
+      choices: [
+        {
+          label: "沉氣凝神，以渾厚根骨引導周天真氣",
+          pass: (st) => ((st.stats && st.stats.con) || 10) >= 13 || ((st.stats && st.stats.int) || 10) >= 14,
+          karmaDelta: 8,
+          passMsg: "使者微微動容：「不執著於招式名相，氣機自成圓融，可參悟俠客島武學！」",
+          failMsg: "使者搖頭：「體內真氣尚欠沉穩，先去打磨根基再來喝這碗臘八粥吧。」"
+        },
+        {
+          label: "一拳轟出，以剛猛氣勁直破試煉",
+          pass: (st) => ((st.stats && st.stats.str) || 10) >= 14,
+          karmaDelta: 2,
+          passMsg: "使者讚道：「好一股剛猛無匹的氣勁！頗有石壁真氣直來直往之風。」",
+          failMsg: "使者袖袍一拂：「力道未足，強行硬拼只會震傷經脈。」"
+        }
+      ]
     }
   ];
 
@@ -3642,6 +3994,46 @@ const WulinExpansion = (() => {
           karmaDelta: -3,
           memory: null,
           outcome: "你對周遭暗流視若無睹，死死捕捉那一絲劍意，雖惹來旁人側目卻隱約摸到劍道門檻。"
+        }
+      ]
+    },
+    {
+      id: "ch3_tianlong_juxian",
+      title: "第三回・【天龍八部】聚賢莊絕交酒與雁門風雲",
+      present: ["qiao_feng", "lu_xiaofeng", "guo_xia"],
+      narration: "聚賢莊外寒風獵獵，喬峰獨自面對群雄質問，手中酒碗已斟滿；遠處古道上，四條眉毛的浪子正搖頭嘆息，重諾的俠客則緊握兵刃。",
+      choices: [
+        {
+          label: "挺身站到喬峰身側，共飲一碗並肩迎戰群雄",
+          karmaDelta: 14,
+          memory: "saved_ancient_road",
+          outcome: "你與喬峰並肩而立，掌風劍氣震懾全場，喬峰大笑一聲，生死之交從此結下！"
+        },
+        {
+          label: "冷靜剖析局勢，點出幕後挑撥契丹身世之人的疑點",
+          karmaDelta: 6,
+          memory: null,
+          outcome: "你一番話令場中群雄半信半疑，暫緩了這場血腥廝殺，暗中線索悄然浮現。"
+        }
+      ]
+    },
+    {
+      id: "ch4_yitian_guangming",
+      title: "第四回・【倚天屠龍】光明頂聖火與乾坤心法",
+      present: ["zhang_wuji", "huang_ronger", "shi_potian"],
+      narration: "光明頂上戰鼓聲遠，張無忌剛化解一場紛爭，身旁一位純真少年正對著石壁氣流發呆，妙算少女則在一旁盤算著各方勢力的進退。",
+      choices: [
+        {
+          label: "助張無忌調解各派恩怨，以俠義化解干戈",
+          karmaDelta: 12,
+          memory: null,
+          outcome: "各方怒氣漸平，張無忌拱手致謝，江湖少了一場無謂的殘殺。"
+        },
+        {
+          label: "留心石壁真氣流轉與秘道線索，暗自參悟武學",
+          karmaDelta: 0,
+          memory: null,
+          outcome: "你在旁靜觀氣息流轉，對內功挪移與真氣運行又添幾分心得。"
         }
       ]
     }
@@ -3717,13 +4109,18 @@ const WulinExpansion = (() => {
         state.karma = (state.karma || 0) + (c.karmaDelta || 0);
         const passed = Boolean(c.pass(state));
         if (passed) {
-          state.sect = sect.name;
-          state.sectId = sect.id;
-          state.master = sect.master;
-          w.school = sect.school;
-          addLog(`<span class="log-success">${c.passMsg}</span>（流派轉為【${SCHOOLS[sect.school].name}】）`);
-          if (typeof learnMartialArt === "function" && sect.art) {
-            learnMartialArt(sect.art, "門派考驗通過傳功：");
+          if (state.sectId && state.sectId !== sect.id) {
+            addLog(`<span class="log-danger">【門規森嚴】你已是【${state.sect}】門下弟子，立誓不可隨意改換門派！${sect.master}颔首道：「既有師門，便當專一守道。」</span>`);
+            if (typeof gainExp === "function") gainExp(18);
+          } else {
+            state.sect = sect.name;
+            state.sectId = sect.id;
+            state.master = sect.master;
+            w.school = sect.school;
+            addLog(`<span class="log-success">${c.passMsg}</span>（流派轉為【${SCHOOLS[sect.school].name}】，門派歸屬已鎖定）`);
+            if (typeof gainOrUnlockMartialArt === "function" && sect.art) {
+              gainOrUnlockMartialArt(sect.art, "門派考驗通過傳功：");
+            }
           }
           if (typeof recordHistory === "function") {
             recordHistory(`【通過考驗】你通過${sect.name}考驗，拜入${sect.master}門下。`);
@@ -3804,6 +4201,328 @@ const WulinExpansion = (() => {
     startChapterStory
   };
 })();
+
+
+// === 名宿考驗・正式拜師與依境界指點火候／傳授進階招式 ===
+function isMentorTrialCompleted(mentor) {
+  if (!mentor || !mentor.trialQuest) return false;
+  if (state.passedMentorTrials && state.passedMentorTrials[mentor.trialQuest.id]) return true;
+  return Array.isArray(state.quests) && state.quests.some(q => q.id === mentor.trialQuest.id && q.done);
+}
+
+function getCurrentRealmRankIndex() {
+  const cp = typeof calcCombatPower === "function" ? calcCombatPower() : 0;
+  let idx = 0;
+  if (typeof REALMS !== "undefined" && Array.isArray(REALMS)) {
+    for (let i = 0; i < REALMS.length; i++) {
+      if (cp >= REALMS[i].power) idx = i;
+    }
+  }
+  return idx;
+}
+
+function getPeakMartialLevel() {
+  if (!Array.isArray(state.arts) || state.arts.length === 0) return 1;
+  return state.arts.reduce((mLv, a) => Math.max(mLv, Number(a.level) || 1), 1);
+}
+
+function evaluateMentorApprenticeStatus(mentor) {
+  if (!mentor) return { eligible: false, reasons: ["查無此名宿"] };
+  const reasons = [];
+  if (state.master && state.master !== "尚無師父" && state.master !== mentor.name) {
+    reasons.push(`已有師承【${state.master}】，不可另投他師`);
+  }
+  if (!isMentorTrialCompleted(mentor)) {
+    reasons.push(`尚未完成名宿考驗【${mentor.trialQuest ? mentor.trialQuest.title : mentor.name}】`);
+  }
+  if (mentor.reqStat && mentor.reqVal) {
+    const statNames = { str: "臂力", agi: "身法", con: "根骨", int: "悟性", luk: "福緣" };
+    const curVal = Number(state.stats && state.stats[mentor.reqStat] ? state.stats[mentor.reqStat] : 0);
+    if (curVal < mentor.reqVal) {
+      reasons.push(`${statNames[mentor.reqStat] || mentor.reqStat.toUpperCase()} 未達 ${mentor.reqVal}（現有 ${curVal}）`);
+    }
+  }
+  const needPower = Number(mentor.trialQuest && mentor.trialQuest.reqPower ? mentor.trialQuest.reqPower : 120);
+  const curPower = typeof calcCombatPower === "function" ? calcCombatPower() : 0;
+  if (curPower < needPower) {
+    reasons.push(`綜合戰力未達 ${needPower}（現有 ${curPower}）`);
+  }
+  return { eligible: reasons.length === 0, reasons, needPower, curPower };
+}
+
+function findMentorAdvancedArt(mentor) {
+  if (!mentor || typeof MARTIAL_ARTS === "undefined") return null;
+  const peakLv = getPeakMartialLevel();
+  const cp = typeof calcCombatPower === "function" ? calcCombatPower() : 0;
+  const fame = Number(state.fame || 0);
+
+  // 優先檢查與名宿代表武學或高階脈絡相關、且尚未習得的武學
+  const candidates = Object.entries(MARTIAL_ARTS).filter(([artName, info]) => {
+    if (!info || artName === mentor.art) return false;
+    if (state.arts.some(a => a.name === artName)) return false;
+    if (info.tier !== "high" && info.tier !== "peerless" && info.tier !== "god") return false;
+    const comp = (typeof COMPREHENSIVE_ART_PREREQS !== "undefined") ? COMPREHENSIVE_ART_PREREQS[artName] : null;
+    if (!comp) return false;
+    const preOk = !comp.prereqArt || state.arts.some(a => a.name === comp.prereqArt && (a.level || 1) >= (comp.minPrereqLvl || 1));
+    const pwrOk = cp >= Math.max(130, (comp.minPower || 130) - 10);
+    const famOk = fame >= Math.max(25, (comp.minFame || 25) - 10);
+    const lvOk = peakLv >= (comp.minPrereqLvl || 2);
+    return preOk && pwrOk && famOk && lvOk;
+  });
+
+  if (candidates.length > 0) {
+    // 依品階由高到低排序（god > peerless > high）
+    const tierOrder = { god: 3, peerless: 2, high: 1 };
+    candidates.sort((a, b) => (tierOrder[b[1].tier] || 0) - (tierOrder[a[1].tier] || 0));
+    return candidates[0][0];
+  }
+  return null;
+}
+
+function guideByMentorRealm(mentor, isFormalApprentice = false) {
+  const mName = mentor && mentor.name ? mentor.name : (state.master && state.master !== "尚無師父" ? state.master : "武林名宿");
+  const realmIdx = getCurrentRealmRankIndex();
+  const realmName = (typeof REALMS !== "undefined" && REALMS[realmIdx]) ? REALMS[realmIdx].name : "初入江湖";
+  const peakLv = getPeakMartialLevel();
+  const stageLabel = typeof formatArtStage === "function" ? formatArtStage(peakLv) : `第${peakLv}重`;
+
+  const dlg = (typeof getCharacterDialogue === "function")
+    ? getCharacterDialogue(mName, mentor && mentor.title ? mentor.title : "名宿")
+    : null;
+  if (dlg && typeof renderDialogueBlock === "function") {
+    addLog(renderDialogueBlock(mName, dlg.role || "名宿師尊", dlg.greeting, dlg.color || "#e5b54f"), `名宿指點・${mName}`);
+  }
+
+  // 依境界與武學火候提供差異化指點
+  if (realmIdx >= 5 || peakLv >= 5) {
+    const advArt = findMentorAdvancedArt(mentor);
+    if (advArt) {
+      gainOrUnlockMartialArt(advArt, `${mName}見你已達「${realmName}・${stageLabel}」火候，特傳進階武學：`);
+    } else {
+      const targetArt = state.arts.find(a => a.name === (mentor && mentor.art)) || state.arts[0];
+      if (targetArt) {
+        const prevStage = typeof formatArtStage === "function" ? formatArtStage(targetArt.level) : `第${targetArt.level}重`;
+        targetArt.level += 1;
+        targetArt.mastery = 0;
+        const nextStage = typeof formatArtStage === "function" ? formatArtStage(targetArt.level) : `第${targetArt.level}重`;
+        recalcMaxVitals(false);
+        addLog(`<span class="log-success">【名宿灌頂・火候飛躍】${mName}以「${realmName}」高深修為替你梳理經脈，【${targetArt.name}】自「${prevStage}」直昇「${nextStage}」！</span>`);
+      }
+      gainExp(36);
+    }
+  } else if (realmIdx >= 3 || peakLv >= 3) {
+    const expBonus = isFormalApprentice ? 34 : 28;
+    gainExp(expBonus);
+    let upgradedAny = false;
+    state.arts.forEach(a => {
+      a.mastery = (a.mastery || 0) + 25;
+      while (a.mastery >= 100) {
+        a.mastery -= 100;
+        a.level += 1;
+        upgradedAny = true;
+        const stg = typeof formatArtStage === "function" ? formatArtStage(a.level) : `第${a.level}重`;
+        addLog(`<span class="log-success">【火候精進】${mName}拆解招式要訣，【${a.name}】火候晉升至「${stg}」！</span>`);
+      }
+    });
+    if (upgradedAny) recalcMaxVitals(false);
+    addLog(`${mName}見你已入「${realmName}・${stageLabel}」境界，親自拆解攻防關竅（修為+${expBonus}，各武學熟練度+25%）。`);
+  } else {
+    const expBonus = isFormalApprentice ? 26 : 20;
+    gainExp(expBonus);
+    state.arts.forEach(a => {
+      a.mastery = Math.min(99, (a.mastery || 0) + 18);
+    });
+    addLog(`${mName}見你尚處「${realmName}・${stageLabel}」打底階段，耐性指點運功路線與發力法門（修為+${expBonus}，各武學熟練度+18%）。`);
+  }
+
+  updateUI();
+  saveWuxiaState("自動存檔");
+}
+
+function performFormalMentorApprenticeship(mentor) {
+  const check = evaluateMentorApprenticeStatus(mentor);
+  if (!check.eligible) {
+    addLog(`<span class="log-danger">【尚未合乎拜師條件】${check.reasons.join("；")}。</span>`, `拜師未成・${mentor.name}`);
+    return false;
+  }
+
+  state.master = mentor.name;
+  if (!state.passedMentorTrials || typeof state.passedMentorTrials !== "object") {
+    state.passedMentorTrials = {};
+  }
+  if (mentor.trialQuest && mentor.trialQuest.id) {
+    state.passedMentorTrials[mentor.trialQuest.id] = true;
+  }
+
+  if (mentor.art) {
+    gainOrUnlockMartialArt(mentor.art, `正式拜師${mentor.name}獲傳絕學：`);
+  }
+  if (mentor.weapon && typeof equipWeapon === "function") {
+    equipWeapon(mentor.weapon);
+  }
+  if (typeof addCompanion === "function" && Array.isArray(state.companions) && !state.companions.some(c => c.name === mentor.name)) {
+    addCompanion(mentor.name, mentor.title || "武林名宿", `恩師${mentor.name}座下行走江湖，武道造詣深不可測`, 26);
+  }
+
+  addLog(
+    `<span class="log-success">【正式拜師】你向【${mentor.title || "名宿"}】${mentor.name}行三跪九叩大禮，正式拜入座下！${mentor.name}頷首道：「既入我門，當知俠義與武道皆不可偏廢。」</span>`,
+    `拜師成功・${mentor.name}`
+  );
+  if (typeof recordHistory === "function") {
+    recordHistory(`【名宿拜師】通過考驗，正式拜「${mentor.name}」為師（${mentor.title || "武林名宿"}）。`);
+  }
+
+  guideByMentorRealm(mentor, true);
+  return true;
+}
+
+function renderMentorEncounterActions(m) {
+  const subGrid = document.getElementById("action-buttons");
+  if (!subGrid) return;
+  subGrid.innerHTML = "";
+
+  const trialDone = isMentorTrialCompleted(m);
+  const appCheck = evaluateMentorApprenticeStatus(m);
+  const isMyMaster = state.master === m.name;
+
+  const statusHint = isMyMaster
+    ? `恩師 ${m.name} 在此，可請益指點火候或精進招式：`
+    : (trialDone
+      ? `已完成 ${m.name} 考驗${appCheck.eligible ? "，已符合正式拜師條件！" : `（拜師條件：${appCheck.reasons.join("、")}）`}`
+      : `你要與名宿 ${m.name} 如何交流？（完成考驗並合乎條件可正式拜師）`);
+  document.getElementById("action-prompt").innerText = statusHint;
+
+  // 1. 深談／請益（依境界額外指點火候或傳授進階招式）
+  const bTalk = document.createElement("button");
+  bTalk.type = "button";
+  bTalk.innerText = isMyMaster
+    ? `🙏 向恩師【${m.name}】請益・指點火候／進階招式`
+    : `💬 與【${m.name}】深談武道・請益指點`;
+  bTalk.onclick = () => {
+    if (!isMyMaster) {
+      gainExp(18);
+      addLog(
+        `你與${m.name}對坐暢談武學與世情。${m.name}道：「招式有盡，人心無涯；你若能守住本心，刀劍自然有靈。」（修為+18）`,
+        `論道・${m.name}`
+      );
+      if (!state.companions.some(c => c.name === m.name) && state.fame >= 35) {
+        addCompanion(m.name, m.title, `名宿${m.name}相伴，武道見識卓絕`, 24);
+      }
+    }
+    guideByMentorRealm(m, isMyMaster);
+    nextTurn();
+  };
+  subGrid.appendChild(bTalk);
+
+  // 2. 接取考驗任務（若尚未完成考驗且尚未拜師）
+  if (!trialDone && !isMyMaster) {
+    const bQuest = document.createElement("button");
+    bQuest.type = "button";
+    bQuest.className = "btn-primary";
+    bQuest.innerText = `📜 接取【${m.name}】考驗任務（可得【${m.art}】）`;
+    bQuest.onclick = () => {
+      if (state.quests.filter(x => !x.done).length >= 3) {
+        addLog(`你目前已有 3 筆進行中的任務，請先完成部分委託再接新考驗。`);
+        renderMainActions();
+        return;
+      }
+      const existingQ = state.quests.find(x => x.id === m.trialQuest.id && !x.done);
+      if (existingQ) {
+        state.activeQuest = existingQ;
+        addLog(`【${m.name}】的考驗任務已在進行中，已設為當前推進目標。`, `續接考驗・${m.name}`);
+        nextTurn();
+        return;
+      }
+      const trialObj = {
+        id: m.trialQuest.id,
+        title: m.trialQuest.title,
+        desc: m.trialQuest.desc,
+        reqPower: m.trialQuest.reqPower || 120,
+        progress: 0,
+        targetSteps: 2,
+        done: false,
+        enemy: {
+          name: `${m.name}試煉使者`,
+          title: "江湖強手",
+          hp: 110 + (m.trialQuest.reqPower || 120) * 0.6,
+          atk: 20 + Math.floor((m.trialQuest.reqPower || 120) / 10),
+          scoutText: `${m.name}門下試煉使者已布陣等候，需以真本事過關！`
+        },
+        reward: { fame: 45, exp: 35, art: m.art, weapon: m.weapon },
+        successText: m.trialQuest.rewardText
+      };
+      state.quests.push(trialObj);
+      state.activeQuest = trialObj;
+      addLog(`【${m.name}】交予你考驗：<strong>${m.trialQuest.desc}</strong><br>已設為當前推進目標，可透過「推進任務」迎戰試煉！`, `接取任務・${m.name}`);
+      nextTurn();
+    };
+    subGrid.appendChild(bQuest);
+  }
+
+  // 3. 考驗完成後，在相遇／請益介面顯示「正式拜師」按鈕
+  if (trialDone && !isMyMaster) {
+    const bApprentice = document.createElement("button");
+    bApprentice.type = "button";
+    bApprentice.className = appCheck.eligible ? "btn-primary" : "";
+    bApprentice.disabled = !appCheck.eligible;
+    bApprentice.innerText = appCheck.eligible
+      ? `⛩️ 正式拜師・叩拜【${m.name}】為師`
+      : `🔒 正式拜師（${appCheck.reasons[0] || "未達條件"}）`;
+    bApprentice.onclick = () => {
+      if (performFormalMentorApprenticeship(m)) {
+        nextTurn();
+      } else {
+        renderMentorEncounterActions(m);
+      }
+    };
+    subGrid.appendChild(bApprentice);
+  }
+
+  // 4. 切磋試手
+  const bSpar = document.createElement("button");
+  bSpar.type = "button";
+  bSpar.innerText = `⚔️ 向【${m.name}】門下護法切磋試手`;
+  bSpar.onclick = () => {
+    startCombat({
+      name: `${m.name}親傳護法`,
+      title: "武道高手",
+      hp: 135,
+      atk: 24,
+      onWin: () => {
+        gainExp(26);
+        state.fame += 20;
+        addLog(`${m.name}點頭笑道：「出手有章法，頗具火候！」（聲望+20，修為+26）`);
+      }
+    });
+  };
+  subGrid.appendChild(bSpar);
+
+  // 5. 拼酒猜拳
+  const bBanter = document.createElement("button");
+  bBanter.type = "button";
+  bBanter.className = "btn-chain";
+  bBanter.innerText = `🍶 與【${m.name}】拼酒猜拳・聽江湖秘聞`;
+  bBanter.onclick = () => {
+    const winDrink = (state.stats.luk + state.stats.con + Math.random() * 8) >= 22;
+    if (winDrink) {
+      gainExp(24);
+      state.money += 25;
+      addLog(`${m.name}大笑拍案：「好酒量！」順手塞給你二十五兩銀子與幾句江湖秘聞（銀兩+25，修為+24）。`);
+    } else {
+      gainExp(14);
+      addLog(`你與${m.name}喝得面紅耳赤，雖未喝倒名宿，卻聽得不少奇聞軼事（修為+14）。`);
+    }
+    nextTurn();
+  };
+  subGrid.appendChild(bBanter);
+
+  // 6. 告辭
+  const bLeave = document.createElement("button");
+  bLeave.type = "button";
+  bLeave.innerText = "↩️ 拱手告辭";
+  bLeave.onclick = () => renderMainActions();
+  subGrid.appendChild(bLeave);
+}
 
 function nextTurn() {
   state.turn += 1;
@@ -3980,6 +4699,42 @@ const CHAIN_EVENTS = [
     onFail: () => {
       state.mp = Math.max(10, state.mp - 40);
       addLog(`真氣激盪難平，你收功調息後退回（內力-40）。`);
+    }
+  },
+  {
+    id: "chain_wujue_huashan_peak",
+    unlockCond: () => !!state.triggeredEvents["wujue_huashan_relic"] && !!state.triggeredEvents["xiangyang_battle"] && state.fame >= 140,
+    title: "【宿命續章・五絕傳承】華山絕頂・先天與神鵰之約",
+    desc: `<span class="log-chain">華山絕頂雲海翻騰，五絕與神鵰俠侶的傳奇在此交匯！</span>你立於崖畔，見證武道巔峰的氣韻流轉。`,
+    reqPower: 220,
+    onSuccess: () => {
+      state.fame += 115;
+      state.karma += 40;
+      addLog(`<span class="log-success">你以深厚內力與劍意立於絕頂之上，五絕氣韻與神鵰豪情相映成輝，武學境界再登高峰！</span>`);
+      gainOrUnlockMartialArt("先天功", "你在華山絕頂感悟王重陽先天真氣生生不息之理：");
+      recordHistory("【華山五絕】你於華山絕頂印證五絕武道，名動江湖！");
+    },
+    onFail: () => {
+      state.hp = Math.max(10, state.hp - 40);
+      addLog(`絕頂罡風凜冽，你運功抵禦後略感疲憊（氣血-40）。`);
+    }
+  },
+  {
+    id: "chain_xiakexing_taixuan_island",
+    unlockCond: () => !!state.triggeredEvents["xiakexing_laba_congee"] && state.fame >= 130,
+    title: "【宿命續章・俠客行】俠客島石壁・太玄真氣大成",
+    desc: `<span class="log-chain">俠客島石室之中，蝌蚪文真氣如星河流轉！</span>你屏息凝神，不拘泥於招式形相，隨真氣自然運轉。`,
+    reqPower: 225,
+    onSuccess: () => {
+      state.fame += 120;
+      state.karma += 35;
+      addLog(`<span class="log-success">你拋開一切文字與招式執念，任由石壁真氣在經脈中奔湧流轉，竟隱隱觸及《太玄經》無上妙境！</span>`);
+      gainOrUnlockMartialArt("太玄經", "你在俠客島石壁真氣激盪中悟得太玄萬象之理：");
+      recordHistory("【俠客行奇遇】你於俠客島石壁前參悟真氣流轉，成就一代奇俠！");
+    },
+    onFail: () => {
+      state.mp = Math.max(10, state.mp - 45);
+      addLog(`石壁真氣澎湃難測，你急忙收功調息（內力-45）。`);
     }
   }
 ];
@@ -5129,6 +5884,100 @@ const STORY_EVENTS = [
         }
       }
     ]
+  },
+  {
+    id: "wujue_huashan_relic",
+    title: "【五絕風雲】華山論劍餘韻・東邪西毒南帝北丐",
+    desc: "華山山道之上，黃藥師吹響玉簫、歐陽鋒運轉蛤蟆功勁氣、一燈大師指力溫潤、洪七公大笑拍掌，五絕氣機交感於天地之間。",
+    choices: [
+      {
+        text: "上前向五絕拱手請益，參悟指法與內功精妙",
+        reqPower: 165,
+        onSuccess: () => {
+          state.fame += 70;
+          state.karma += 25;
+          addLog(`<span class="log-success">你於五絕氣機交會處凝神觀摩，對指力、掌勁與真氣運轉皆有深切體悟！</span>`);
+          gainOrUnlockMartialArt("彈指神通", "你從五絕交手氣勁中悟得隔空彈指之妙：");
+          recordHistory("【五絕論道】你於華山見證五絕氣機，武學修為大進！");
+        },
+        onFail: () => {
+          state.hp = Math.max(10, state.hp - 35);
+          gainExp(40);
+          addLog(`五絕氣勁激盪，你運功抵禦後略受震盪，仍得實戰體悟（修為+40）。`);
+        }
+      },
+      {
+        text: "在一旁靜觀其變，記下五絕招式特點",
+        onSuccess: () => {
+          gainExp(60);
+          state.stats.int += 1;
+          addLog(`你靜心觀察五絕各展所長，悟性有所提升（悟性+1，修為+60）。`);
+        }
+      }
+    ]
+  },
+  {
+    id: "xiakexing_laba_congee",
+    title: "【俠客行】臘八粥與石壁秘辛",
+    desc: "古寺之中熱氣蒸騰，賞善罰惡使正分發臘八粥，旁側石壁上刻滿奇詭文字與圖形，引得眾人凝神推敲。",
+    choices: [
+      {
+        text: "喝下臘八粥並放空心神，隨真氣自然流轉",
+        reqStat: { con: 13 },
+        onSuccess: () => {
+          state.fame += 65;
+          state.hp = state.maxHp;
+          addLog(`<span class="log-success">臘八粥暖意入腹，你摒棄雜念隨氣息流轉，經脈通暢、氣血圓滿！</span>`);
+          gainOrUnlockMartialArt("小無相功", "你在真氣自然流轉中體悟不著形相之妙：");
+          recordHistory("【俠客島臘八】你飲下臘八粥並隨氣流參悟，根基愈發紮實！");
+        },
+        onFail: () => {
+          state.mp = Math.max(10, state.mp - 30);
+          gainExp(40);
+          addLog(`真氣在體內衝撞一陣，你調息後漸漸平復（修為+40）。`);
+        }
+      },
+      {
+        text: "仔細比對石壁文字結構，推敲其中玄機",
+        onSuccess: () => {
+          gainExp(60);
+          state.stats.int += 1;
+          addLog(`你細心推敲石壁紋理，雖未盡解全貌卻增進不少見識（悟性+1，修為+60）。`);
+        }
+      }
+    ]
+  },
+  {
+    id: "guangmingding",
+    title: "【倚天屠龍】光明頂之戰・乾坤挪移與群雄局勢",
+    desc: "光明頂上風雲變色，張無忌挺身而出，以乾坤大挪移化解多路強招，趙敏與群雄亦在暗中觀察局勢變化。",
+    choices: [
+      {
+        text: "助張無忌穩住陣腳，化解各派圍攻之局",
+        reqPower: 170,
+        onSuccess: () => {
+          state.fame += 75;
+          state.karma += 35;
+          addLog(`<span class="log-success">你與張無忌並肩應敵，以身法與掌力化解危機，光明頂上干戈暫息！</span>`);
+          gainOrUnlockMartialArt("乾坤大挪移", "你在交手挪移之間領悟牽引借力之理：");
+          addCompanion("趙敏", "紹敏郡主", "機智果決，文武雙全", 28);
+          recordHistory("【光明頂轉機】你介入光明頂之局，促成各方暫息干戈！");
+        },
+        onFail: () => {
+          state.hp = Math.max(10, state.hp - 40);
+          gainExp(45);
+          addLog(`場中高手如雲，你激戰後略感疲憊，所幸平安退下（修為+45）。`);
+        }
+      },
+      {
+        text: "趁亂查探明教密道與前人留下的武學線索",
+        onSuccess: () => {
+          gainExp(65);
+          state.stats.luk += 1;
+          addLog(`你在密道石室中尋得些許線索，福緣與見聞皆有所增（福緣+1，修為+65）。`);
+        }
+      }
+    ]
   }
 ];
 
@@ -5235,27 +6084,147 @@ const CHARACTER_DIALOGUES = {
     color: "#ffd166",
     greeting: "哇！江湖這麼大，處處都是新鮮事！走嘛走嘛，我們再去看看有沒有什麼奇人異事！",
     chat: "我爹常說『為國為民，俠之大者』，我覺得只要能幫到真正需要幫忙的人，就是一件痛快事！"
+  },
+  "一燈大師": {
+    role: "南帝・段智興",
+    color: "#e5b54f",
+    greeting: "阿彌陀佛。山間清風拂面，施主此來，是為問武，還是為求心安？",
+    chat: "一陽指講究純陽之氣與定力，若心中存有怨念，指力便失了中正平和之道。"
+  },
+  "段譽": {
+    role: "大理世子",
+    color: "#8ab4f8",
+    greeting: "啊！你也來啦？我正想著江湖上的奇人異事呢，快來坐坐！",
+    chat: "六脈神劍要靠深厚內力催動，我有時靈、有時不靈，全看當時心境與機緣啦。"
+  },
+  "石破天": {
+    role: "俠客島奇俠",
+    color: "#ffd166",
+    greeting: "你好呀！今天天氣真好，我們一起去走走吧？",
+    chat: "石壁上的字我都不認得，不過只要跟著氣流走，好像什麼招式都能連起來呢。"
+  },
+  "張無忌": {
+    role: "明教教主",
+    color: "#8ee0c5",
+    greeting: "江湖風波雖多，但只要心存善念、不輕言傷人，總能找到出路。",
+    chat: "乾坤大挪移能激發自身潛力並牽引敵勁，但最要緊的還是心境沉穩、不驕不躁。"
   }
 };
 
+const EXTRA_CHARACTER_LINES = {
+  "阿青": [
+    "白羊今天跑得特別快，我追了半座山才把它們趕回草坡呢！",
+    "你手上這把兵刃還算趁手嗎？別忘了出招前先看清對手的腳步。",
+    "外頭那些自稱名門的人，有時候還不如山裡的老羊實在！"
+  ],
+  "沈青衫": [
+    "江湖夜雨最宜溫酒，只是酒醒之後，該還的恩怨還是得還。",
+    "我看你近來行走江湖頗有幾分俠氣，只是遇事莫要衝動留了破綻。",
+    "刀劍無情，但人心有溫度；只要守住底線，走遍天涯也不怕。"
+  ],
+  "阿朱": [
+    "我常想，若世上少些算計、多些體諒，許多悲劇便不會發生了。",
+    "你今天神色不錯，若在江湖上遇著難解的局，不妨多聽多看再落子。",
+    "無論換上哪一張臉孔，心裡記掛的人與事始終不會變。"
+  ],
+  "小昭": [
+    "公子若覺得內息有些滯澀，記得抽空調息，別硬撐著傷了身子。",
+    "中原武林雖然風波不斷，但能與公子同行，小昭覺得很安心。",
+    "有時退一步看清全局，比硬碰硬更能找到出路呢。"
+  ],
+  "趙敏": [
+    "江湖兒女講究快意恩仇，我偏愛在棋局中看誰能笑到最後。",
+    "你這身本事若再精進幾分，倒真有資格與我平起平坐了。",
+    "別以為笑著說話的人就沒有鋒芒，小心腳下的暗子！"
+  ],
+  "郭襄": [
+    "聽說前面又有新鮮事啦！我們快去看看，說不定能遇見奇人！",
+    "我爹常說俠之大者，但我覺得能幫到身邊的人，就是最棒的俠義！",
+    "江湖這麼大，每一天都有不一樣的風景，千萬別悶在屋裡呀！"
+  ],
+  "一燈大師": [
+    "昔年種種恩怨，皆如雲煙散去；唯有守住慈悲本心，方能行穩致遠。",
+    "指法剛猛與柔潤並存，一如人心，過剛易折，過柔則滯。"
+  ],
+  "段譽": [
+    "無量山與大理山川秀麗，可惜江湖險惡，大家還是少動刀兵的好。",
+    "凌波微步踏著易經方位走，跑起來真是既快又穩，只是得留神腳下！"
+  ],
+  "石破天": [
+    "大家說俠客島很神秘，其實只要心裡沒有壞念頭，到哪裡都一樣。",
+    "臘八粥喝完暖洋洋的，打架的時候力氣好像也變大啦！"
+  ],
+  "張無忌": [
+    "各派之間若能多一分理解，許多爭端便不必走到兵戎相見。",
+    "九陽真氣生生不息，哪怕受了傷，只要靜心調息也能慢慢恢復。"
+  ]
+};
+
+function pickNonRepeatingLine(key, pool) {
+  if (!Array.isArray(pool) || pool.length === 0) return "";
+  if (pool.length === 1) return pool[0];
+  if (!state._dlgSeen) state._dlgSeen = {};
+  const lastIdx = state._dlgSeen[key];
+  let idx = Math.floor(Math.random() * pool.length);
+  if (idx === lastIdx) idx = (idx + 1) % pool.length;
+  state._dlgSeen[key] = idx;
+  return pool[idx];
+}
+
 function getCharacterDialogue(charName, fallbackRole) {
   if (CHARACTER_DIALOGUES[charName]) {
-    return CHARACTER_DIALOGUES[charName];
+    const base = CHARACTER_DIALOGUES[charName];
+    const extraPool = EXTRA_CHARACTER_LINES[charName] || [];
+    const karmaNote = (state && state.karma >= 25)
+      ? "見你行事磊落、俠名漸起，語氣也多了幾分賞識。"
+      : ((state && state.karma <= -25)
+        ? "察覺你身上戾氣不輕，眼神多了幾分審度與戒備。"
+        : "神色平靜地打量著你近來的江湖歷練。");
+    const chosenChat = extraPool.length > 0
+      ? `${pickNonRepeatingLine(charName + "_chat", extraPool)}（${karmaNote}）`
+      : `${base.chat}（${karmaNote}）`;
+    const chosenGreeting = pickNonRepeatingLine(charName + "_greet", [
+      base.greeting,
+      `${charName}見你再度前來，微微頷首：「${base.chat.slice(0, 28)}……」`,
+      `${charName}目光落在你佩掛的【${(state && state.weapon) || "兵刃"}】上：「江湖路遠，切記保重。」`
+    ]);
+    return {
+      role: base.role,
+      color: base.color,
+      greeting: chosenGreeting,
+      chat: chosenChat
+    };
   }
   const wm = WANDERING_MASTERS.find(x => x.name === charName);
   if (wm) {
+    const gPool = [
+      `${wm.desc} ${wm.name}微微拱手：「${wm.title}在此，你若有意問道【${wm.art}】，便拿出真本事來。」`,
+      `${wm.name}撫須笑道：「又見面了。武道一途如逆水行舟，今日可曾有所領悟？」`
+    ];
+    const cPool = [
+      `「江湖名號只是旁人給予的影子，真正能伴你走過風雨的，永遠是你的心性與武學火候。」（${wm.name}・${wm.title}）`,
+      `「想要修成【${wm.art}】，光靠蠻力可不夠，還得看根基、機緣與臨陣膽識。」（${wm.name}・${wm.title}）`
+    ];
     return {
       role: wm.title,
       color: "#f0c975",
-      greeting: `${wm.desc} ${wm.name}微微拱手：「${wm.title}在此，你若有意問道【${wm.art}】，便拿出真本事來。」`,
-      chat: `「江湖名號只是旁人給予的影子，真正能伴你走過風雨的，永遠是你的心性與武學火候。」（${wm.name}・${wm.title}）`
+      greeting: pickNonRepeatingLine(charName + "_wg", gPool),
+      chat: pickNonRepeatingLine(charName + "_wc", cPool)
     };
   }
+  const gGeneric = [
+    `【${charName}】神色凝重地看著你：「江湖險惡，既已照面，便知彼此皆非泛泛之輩。」`,
+    `【${charName}】抱拳一笑：「今日江湖風起雲湧，你我且把酒言歡，再談刀劍。」`
+  ];
+  const cGeneric = [
+    `【${charName}】低聲道：「刀劍無眼，人心難測；在這個世道活出自己的章法，才算真本事。」`,
+    `【${charName}】望向遠方道：「名利如雲煙，唯有真功夫與信義能留到最後。」`
+  ];
   return {
     role: fallbackRole || "江湖中人",
     color: "#c9a050",
-    greeting: `【${charName}】神色凝重地看著你：「江湖險惡，既已照面，便知彼此皆非泛泛之輩。」`,
-    chat: `【${charName}】低聲道：「刀劍無眼，人心難測；在這個世道活出自己的章法，才算真本事。」`
+    greeting: pickNonRepeatingLine(charName + "_gg", gGeneric),
+    chat: pickNonRepeatingLine(charName + "_gc", cGeneric)
   };
 }
 
@@ -5661,6 +6630,69 @@ window.adjustStat = adjustStat;
   });
 })();
 
+
+const QUEST_ENEMY_MAP = {
+  q_escort_biao: { name: "余人彥", title: "青城四秀", hp: 115, atk: 20, scoutText: "野店外松林殺氣暗伏，青城派弟子已攔住官道！" },
+  q_jinqian_spy: { name: "荊無命（影衛）", title: "金錢幫死士", hp: 130, atk: 24, scoutText: "賭坊暗閣燈火幽微，金錢幫護衛正清點密帳。" },
+  q_baizhang_sword: { name: "太湖水寨寨主", title: "水寇頭目", hp: 145, atk: 25, scoutText: "太湖蘆葦蕩戰船列陣，水寨頭目橫刀立於船頭！" },
+  q_jueqing_flower: { name: "絕情谷金刀衛", title: "谷中護法", hp: 140, atk: 23, scoutText: "斷腸崖前情花叢生，絕情谷護衛持刀阻路。" },
+  q_chu_letter: { name: "石觀音侍女・曲無容", title: "大沙漠高手", hp: 155, atk: 26, scoutText: "黃沙帳幕之中琴聲驟停，大沙漠高手現身試探來意。" },
+  q_yitian_secret: { name: "玄冥二老・鶴筆翁", title: "汝陽王府客卿", hp: 185, atk: 31, scoutText: "古廟之外寒風刺骨，王府高手亦為屠龍倚天之秘而來！" },
+  q_snow_mountain_duel: { name: "田歸農", title: "天龍門掌門", hp: 165, atk: 28, scoutText: "雪峰棧道暗藏伏兵，田歸農正欲趁亂暗算！" },
+  q_duel_ximen: { name: "西門吹雪", title: "萬梅山莊莊主", hp: 240, atk: 38, scoutText: "寒梅落雪，白衣劍客手按烏鞘長劍，靜候你出招。" },
+  q_yandang_sword_pact: { name: "黑道截劍客", title: "青衣樓殺手", hp: 150, atk: 26, scoutText: "雁蕩山道薄霧瀰漫，黑衣殺手自岩壁飛身撲下！" },
+  q_shaolin_luohan_scroll: { name: "嵩山流寇頭目", title: "綠林悍匪", hp: 120, atk: 21, scoutText: "嵩山古道石寨前，流寇頭目正翻閱少林拳譜。" },
+  q_wudang_zhenwu_herb: { name: "毒崖守山異獸", title: "深山巨蟒", hp: 130, atk: 22, scoutText: "紫霄崖壁雲霧繚繞，守護靈芝的異獸盤踞石縫。" },
+  q_huashan_zixia_relic: { name: "劍宗執法使", title: "華山舊部", hp: 145, atk: 25, scoutText: "玉女峰石室前，一名白髮劍客橫劍攔住去路。" },
+  q_gaibang_junzi_wine: { name: "杏子林惡霸頭領", title: "地方豪強", hp: 125, atk: 22, scoutText: "杏子林外酒旗翻飛，一夥惡霸正砸場鬧事！" },
+  q_gulong_shenshui_pearl: { name: "東海巨鯨幫主", title: "海上梟雄", hp: 155, atk: 27, scoutText: "海船甲板風浪大作，巨鯨幫快船已包抄而來！" },
+  q_taohua_qimen_scroll: { name: "黑風雙煞門徒", title: "梅超風舊部", hp: 145, atk: 25, scoutText: "東海礁石灘上陰風陣陣，九陰白骨爪勁風襲來！" },
+  q_dali_duanshi_letter: { name: "吐蕃密宗武士", title: "番邦高手", hp: 145, atk: 25, scoutText: "十萬大山隘口處，吐蕃武士手持金剛杵攔路。" },
+  q_wanmei_winter_plum: { name: "青衣樓一等死士", title: "暗殺首領", hp: 180, atk: 30, scoutText: "梅林雪夜刀光一閃，青衣樓死士無聲無息殺至！" },
+  q_xiaoyao_qilin_grotto: { name: "無量山守洞怪人", title: "隱世武癡", hp: 160, atk: 27, scoutText: "古洞石壁前，一名披髮怪人正對著石刻癡迷拆招。" },
+  q_heimuya_sunmoon_test: { name: "日月神教青龍堂主", title: "黑木崖護法", hp: 170, atk: 29, scoutText: "黑木崖石階前旗幡獵獵，教中堂主列陣考驗來者。" },
+  q_jinshe_huanan_cliff: { name: "溫家堡五老之一", title: "石梁派高手", hp: 165, atk: 28, scoutText: "金蛇崖底幽暗潮濕，溫家堡老者正搜尋金蛇遺物。" },
+  q_wujue_huashan_relic: { name: "終南隱修高手", title: "古墓舊部", hp: 165, atk: 28, scoutText: "重陽宮外山道靜謐，一名高手正試探來者深淺。" },
+  q_tianlong_juxianzhuang_aid: { name: "聚賢莊群雄頭領", title: "江湖豪強", hp: 180, atk: 30, scoutText: "聚賢莊外酒氣與殺氣交織，群雄正列陣攔路！" },
+  q_luxiaofeng_zijin_duel: { name: "紫禁宮禁暗衛", title: "神祕刺客", hp: 185, atk: 31, scoutText: "紫禁飛簷月色如霜，黑影悄然掠至眼前！" },
+  q_xiakexing_laba_congee: { name: "賞善罰惡護法", title: "俠客島使者", hp: 190, atk: 32, scoutText: "石室前銅牌微震，俠客島護法現身考驗根基。" },
+  q_yitian_guangmingding_rescue: { name: "成崑暗樁高手", title: "陰謀死士", hp: 185, atk: 31, scoutText: "光明頂密道火把搖曳，暗樁高手伏擊而來！" }
+};
+
+const ART_SOURCE_GUIDE = {
+  "基本內功": "初入江湖自帶基礎心法，閉關苦修即可提升火候。",
+  "羅漢拳": "可透過少林拜師、少林相關奇遇或委託【少林藏經閣】獲得。",
+  "武當長拳": "可透過武當拜師或名宿張三豐指點獲得。",
+  "華山劍法": "可透過華山拜師或華山劍派奇遇獲得。",
+  "逍遙遊": "可透過丐幫拜師或委託【丐幫杏子林】獲得。",
+  "梯雲縱": "可透過武當拜師或委託【武當靈崖】獲得。",
+  "紫霞神功": "可透過華山拜師、名宿風清揚或委託【華山玉女峰】獲得。",
+  "狂風快劍": "可透過委託【雁蕩山盟】或名宿風清揚考驗獲得。",
+  "神行百變": "可透過委託【南海神水宮】或江湖遊歷奇遇獲得。",
+  "蘭花拂穴手": "可透過桃花島拜師或委託【東海桃花陣】獲得。",
+  "混元功": "可透過委託【大理天龍寺】或名宿遊歷獲得。",
+  "全真大道歌": "可透過委託【無量深谷】或終南山奇遇獲得。",
+  "落英神劍掌": "可透過桃花島拜師或黃藥師指點獲得。",
+  "玉女劍法": "可透過委託【金蛇崖底】或古墓奇遇獲得。",
+  "吸星大法": "需先將【基本內功】練至略有小成，再透過委託【黑木崖前】或日月神教奇遇取得殘篇。",
+  "金蛇劍法": "需先將【華山劍法】練至略有小成，再透過委託【藏劍山莊】取得殘篇。",
+  "玉女心經": "需先習得【玉女劍法】，再透過委託【絕情谷懸賞】取得殘篇。",
+  "胡家刀法": "需先將【基本內功】練至略有小成，再透過委託【雪山之約】取得殘篇。",
+  "踏月留香": "需先習得【梯雲縱】，再透過委託【盜帥委託】取得殘篇。",
+  "奪命十三劍": "需先將【狂風快劍】練至略有小成，再透過委託【萬梅寒冬】收集殘頁。",
+  "靈犀一指": "需先將【蘭花拂穴手】練至略有小成，再透過陸小鳳相關奇遇收集殘頁。",
+  "打狗棒法": "需先將【逍遙遊】練至略有小成，再透過丐幫或【宿命續章・雁門關外】收集殘頁。",
+  "小李飛刀": "需先習得【靈犀一指】，並於李尋歡奇遇與【宿命續章・金錢幫總舵】集齊殘頁後通過試煉。",
+  "劍神一笑": "需先習得【奪命十三劍】，並於委託【萬梅山莊請帖】或名宿試煉集齊殘頁。",
+  "天外飛仙": "需先習得【奪命十三劍】，並於紫禁之巔決戰或葉孤城奇遇集齊殘頁。",
+  "先天功": "可透過委託【華山五絕・重陽宮遺篇】或華山論劍奇遇領悟。",
+  "彈指神通": "可透過【五絕風雲】奇遇或桃花島相關線索參悟。",
+  "凌波微步": "可透過委託【天龍八部・聚賢莊風雲】或逍遙派奇遇取得。",
+  "鳳舞九天": "可透過委託【陸小鳳傳奇・紫禁之巔】或陸小鳳奇遇領悟。",
+  "小無相功": "可透過委託【俠客行・賞善罰惡令】或俠客島臘八奇遇參悟。",
+  "乾坤大挪移": "可透過委託【倚天屠龍・光明頂秘道】或張無忌考驗獲得。",
+  "太玄經": "可透過名宿石破天考驗或【宿命續章・俠客行】石壁參悟。"
+};
 </script>
 
 <div class="modal-overlay" id="reincarnate-confirm-modal" style="display: none; z-index: 2200;">
