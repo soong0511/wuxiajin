@@ -508,8 +508,8 @@
 <div class="game-container">
   <div class="header-title">
     <div>
-      <h1>武林逸史・金古群俠錄</h1>
-      <span class="header-subtitle">金庸 × 古龍群俠演義・實裝武功與心法・千層通天塔</span>
+      <h1>武林逸史</h1>
+      <span class="header-subtitle">群俠演義・千層通天塔</span>
     </div>
     <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px;">
       <div style="display: flex; gap: 6px; align-items: center; flex-wrap:wrap; justify-content:flex-end;">
@@ -1301,7 +1301,7 @@ const QUEST_ENEMY_MAP = {
 // Requirement 2: Shops only sell basic/mid items & non-divine weapons; NO divine weapons or divine pills in shops.
 const SHOP_ITEMS = {
   "金創藥": {
-    cat: "medicine", price: 18, sellPrice: 9, icon: "🌿",
+    cat: "medicine", price: 28, sellPrice: 14, icon: "🌿",
     desc: "江湖常備外傷藥，服用後恢復 55 點氣血。",
     use: () => {
       const before = state.hp;
@@ -1311,7 +1311,7 @@ const SHOP_ITEMS = {
     }
   },
   "行氣散": {
-    cat: "medicine", price: 24, sellPrice: 12, icon: "🍵",
+    cat: "medicine", price: 36, sellPrice: 18, icon: "🍵",
     desc: "道家行氣散，服用後恢復 55 點內力並舒緩經脈。",
     use: () => {
       const before = state.mp;
@@ -1321,7 +1321,7 @@ const SHOP_ITEMS = {
     }
   },
   "寒鐵殘片": {
-    cat: "material", price: 35, sellPrice: 18, icon: "⚙️",
+    cat: "material", price: 65, sellPrice: 32, icon: "⚙️",
     desc: "鍛造兵刃的寒鐵碎片，可用於淬鍊佩掛兵器（威力+3）。",
     use: () => {
       if (state.weapon && WEAPONS[state.weapon]) {
@@ -1661,20 +1661,69 @@ let baseStats = { str: 10, agi: 10, con: 10, int: 10, luk: 10 };
 let currentTab = "arts";
 let reincarnateConfirmStep = 0;
 
+
+const JIANGHU_RUMORS = [
+  { tag: "兵器譜異動", text: "百曉生近日重修兵器譜，傳聞小李飛刀與天機棒排名再起波瀾，洛陽酒肆聚集了不少試刀客。" },
+  { tag: "武林秘聞", text: "東海桃花島昨夜潮聲大作，疑有奇門高人演練《碧海潮生曲》，附近漁舟皆不敢靠近。" },
+  { tag: "名宿行蹤", text: "有人在關外大漠見過盜帥楚留香的身影，留下一縷鬱金香暗香，似在追查一樁陳年舊案。" },
+  { tag: "紫禁風雲", text: "月圓之夜將近，白雲城主葉孤城與萬梅山莊西門吹雪的劍約已傳遍大江南北。" },
+  { tag: "黑道暗流", text: "青衣樓與金錢幫近日在江南頻頻調動人手，行商鏢局紛紛加派好手護鏢。" },
+  { tag: "少林武當", text: "少林方證大師與武當張三豐真人書信往來頻繁，似在商議應對魔教異動之策。" },
+  { tag: "古墓傳說", text: "終南山活死人墓外忽現雙劍合璧劍氣，江湖中人猜測神鵰俠侶曾現身指點後輩。" },
+  { tag: "俠客島令", text: "賞善罰惡二使持銅牌現身中原，凡接令者皆赴東海飲臘八粥，至今無人知曉島上玄機。" },
+  { tag: "通天異象", text: "千層通天塔每逢五十層大關便有龍吟劍嘯傳出，據說鎮關強敵皆懷有絕世神兵與靈丹。" },
+  { tag: "市井傳言", text: "近來江湖銀兩流通劇增，各地藥鋪與兵肆紛紛調整價目，上等丹藥愈發珍貴。" }
+];
+
+function openJianghuRumors() {
+  if (!state) return;
+  const picks = [...JIANGHU_RUMORS].sort(() => Math.random() - 0.5).slice(0, 3);
+  const rank = getJianghuRank();
+  const cp = calcCombatPower();
+  const fameLine = state.fame >= 400
+    ? `如今「${state.name}」之名已如雷貫耳（${rank}・聲望 ${state.fame}），茶樓說書人正傳唱你在通天塔第 ${state.towerFloor} 層的英姿！`
+    : state.fame >= 120
+      ? `江湖茶肆中已有不少人議論「${state.name}」（${rank}・聲望 ${state.fame}），稱你劍鋒正盛。`
+      : `你雖初涉江湖（${rank}・聲望 ${state.fame}），但潛心磨礪之下，遲早名動天下。`;
+
+  const rumorHtml = picks.map(r => `・<span class="log-highlight">【${r.tag}】</span>${r.text}`).join("<br>");
+  addLog(
+    `<div style="margin-bottom:6px; color:#f0c975;">${fameLine}</div>${rumorHtml}`,
+    "📰 江湖風聲・茶樓秘聞"
+  );
+  // Small insight gain from gathering rumors
+  if (Math.random() < 0.45) {
+    gainExp(8);
+    addLog(`<span class="log-success">你從茶客閒談中印證了幾分武學見識（修為 +8）。</span>`);
+  }
+  updateUI();
+  saveWuxiaState("自動存檔");
+}
+
 const REALMS = [
   { name: "初窺門徑", power: 0 },
-  { name: "略有小成", power: 70 },
-  { name: "登堂入室", power: 160 },
-  { name: "爐火純青", power: 270 },
-  { name: "一代宗師", power: 430 },
-  { name: "傲視群雄", power: 660 },
-  { name: "武林神話", power: 940 }
+  { name: "略有小成", power: 280 },
+  { name: "融會貫通", power: 600 },
+  { name: "登堂入室", power: 1300 },
+  { name: "爐火純青", power: 2500 },
+  { name: "出神入化", power: 4400 },
+  { name: "一代宗師", power: 7200 },
+  { name: "五絕之境", power: 10500 },
+  { name: "傲視群雄", power: 12800 },
+  { name: "武林神話", power: 14500 }
 ];
 
 const JINGU_MARTIAL_STAGES = [
-  "初窺門徑", "略有小成", "登堂入室", "爐火純青", "出神入化",
-  "返璞歸真", "武道通玄", "天人合一", "獨步天下", "古今無雙"
+  "初窺門徑", "略有小成", "融會貫通", "登堂入室", "爐火純青",
+  "出神入化", "返璞歸真", "武道通玄", "天人合一", "無招勝有招",
+  "獨步天下", "古今無雙"
 ];
+
+function getRequiredArtMastery(level) {
+  const lv = Math.max(1, Number(level) || 1);
+  // Each stage requires progressively more mastery: 100, 145, 200, 270, 355, 460...
+  return Math.floor(100 + (lv - 1) * 40 + Math.pow(lv - 1, 2) * 14);
+}
 
 function formatArtStage(level) {
   const lv = Math.max(1, Number(level) || 1);
@@ -1684,10 +1733,14 @@ function formatArtStage(level) {
 
 function getJianghuRank() {
   const cp = calcCombatPower();
-  if (cp >= 900 || state.fame >= 350) return "江湖第一人";
-  if (cp >= 620 || state.fame >= 220) return "五絕級宗師";
-  if (cp >= 380 || state.fame >= 120) return "兵器譜名宿";
-  if (cp >= 180 || state.fame >= 50) return "江湖少俠";
+  const f = state.fame || 0;
+  if (cp >= 13500 && f >= 2800) return "古今武林神話";
+  if (cp >= 10500 && f >= 1800) return "天下第一人";
+  if (cp >= 7200 && f >= 1100) return "五絕級宗師";
+  if (cp >= 4400 && f >= 650) return "一代大宗師";
+  if (cp >= 2200 && f >= 320) return "兵器譜名宿";
+  if (cp >= 950 && f >= 120) return "江湖名俠";
+  if (cp >= 320 || f >= 35) return "江湖少俠";
   return "初出茅廬";
 }
 
@@ -1952,20 +2005,46 @@ function getActiveSynergies() {
 }
 
 function calcCombatPower() {
-  let total = state.stats.str * 2 + state.stats.agi * 2 + state.stats.con * 1.5 + state.stats.int * 1.5;
-  state.arts.forEach(a => {
+  // Defensive guards for stats, arts, weapon, synergies, companions, and innerWound
+  const st = state && state.stats ? state.stats : {};
+  const str = Number.isFinite(Number(st.str)) ? Number(st.str) : 0;
+  const agi = Number.isFinite(Number(st.agi)) ? Number(st.agi) : 0;
+  const con = Number.isFinite(Number(st.con)) ? Number(st.con) : 0;
+  const intStat = Number.isFinite(Number(st.int)) ? Number(st.int) : 0;
+  const luk = Number.isFinite(Number(st.luk)) ? Number(st.luk) : 0;
+
+  let total = str * 3.2 + agi * 3.2 + con * 2.5 + intStat * 2.5 + luk * 1.2;
+
+  const artsList = Array.isArray(state && state.arts) ? state.arts : [];
+  artsList.forEach(a => {
+    if (!a || !a.name) return;
     const data = MARTIAL_ARTS[a.name];
     if (data) {
-      let mult = 1.0;
-      if (a.name === state.activeNeigong) mult = 1.25;
-      else if (a.name === state.activeWugong) mult = 1.2;
-      total += data.power * (0.6 + a.level * 0.25) * mult;
+      const lv = Math.max(1, Number(a.level) || 1);
+      const isEquipped = (a.name === state.activeNeigong || a.name === state.activeWugong);
+      const roleMult = isEquipped ? 1.50 : 0.48;
+      const stageFactor = 0.55 + (lv - 1) * 0.35;
+      total += data.power * stageFactor * roleMult;
     }
   });
-  if (state.weapon && WEAPONS[state.weapon]) total += WEAPONS[state.weapon].power;
-  getActiveSynergies().forEach(s => { total += s.bonus; });
-  state.companions.forEach(c => { total += c.powerBonus; });
-  if (state.innerWound) total *= 0.85;
+
+  if (state && state.weapon && WEAPONS[state.weapon]) {
+    const wPower = Number(WEAPONS[state.weapon].power) || 0;
+    total += wPower * 1.5;
+  }
+
+  const activeSyn = typeof getActiveSynergies === "function" ? getActiveSynergies() : [];
+  activeSyn.forEach(s => {
+    total += (Number(s && s.bonus) || 0) * 1.2;
+  });
+
+  const comps = Array.isArray(state && state.companions) ? state.companions : [];
+  comps.forEach(c => {
+    total += (Number(c && c.powerBonus) || 0) * 1.2;
+  });
+
+  if (state && state.innerWound) total *= 0.85;
+  if (!Number.isFinite(total) || total < 0) return 0;
   return Math.floor(total);
 }
 
@@ -2120,7 +2199,7 @@ function renderArtsTab() {
         <span>${formatArtStage(a.level)}</span>
       </div>
       <div class="martial-meta" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-        <span>${info.type}｜威力 ${info.power}｜熟練度 ${a.mastery}%</span>
+        <span>${info.type}｜威力 ${info.power}｜火候 ${a.mastery}/${getRequiredArtMastery(a.level)}</span>
         ${actionHint}
       </div>
       <div class="martial-meta" style="color:#b8afa4;">${info.desc}</div>
@@ -2195,7 +2274,7 @@ function gainExp(amount) {
   let breakthroughs = 0;
   while (state.exp >= state.maxExp && breakthroughs < 1) {
     state.exp -= state.maxExp;
-    state.maxExp = Math.floor(state.maxExp * 1.35);
+    state.maxExp = Math.floor(state.maxExp * 1.48 + 25);
     breakthroughs += 1;
     const keys = ["str", "agi", "con", "int", "luk"];
     const chosen = keys[Math.floor(Math.random() * keys.length)];
@@ -2331,7 +2410,7 @@ function sellShopItem(itemName) {
 function buyShopWeapon(wName) {
   const wInfo = WEAPONS[wName];
   if (!wInfo || wInfo.divine) return;
-  const cost = 25 + wInfo.power * 3;
+  const cost = 55 + wInfo.power * 6;
   if (state.money < cost) return;
   state.money -= cost;
   if (!state.ownedWeapons.includes(wName)) state.ownedWeapons.push(wName);
@@ -2414,7 +2493,7 @@ function openShopModal() {
   const nonDivineWeapons = Object.keys(WEAPONS).filter(w => w !== "凡鐵長劍" && !WEAPONS[w].divine);
   const wepShop = nonDivineWeapons.map(wName => {
     const wInfo = WEAPONS[wName];
-    const cost = 25 + wInfo.power * 3;
+    const cost = 55 + wInfo.power * 6;
     const owned = (state.ownedWeapons || []).includes(wName);
     return `<div class="martial-card" style="margin-bottom:6px;">
       <div class="martial-header">
@@ -2603,10 +2682,14 @@ function executeBattleTurn(action) {
     state.mp = Math.min(state.maxMp, state.mp + turnRegen);
     addLog(`你運起【${action.artName}】，對【${b.name}】造成 <span class="log-highlight">${playerDmg}</span> 點傷害${isCrit ? ' <span class="log-success">【要害暴擊！】</span>' : ''}（心法調息回內+${turnRegen}）。`);
 
-    aObj.mastery = (aObj.mastery || 0) + 20;
-    if (aObj.mastery >= 100) {
-      aObj.mastery -= 100;
+    const diffFactor = Math.max(0.55, 1.15 - (info.diff || 1) * 0.06);
+    const mGain = Math.max(6, Math.floor((11 + (state.stats.int || 10) * 0.35) * diffFactor));
+    aObj.mastery = (aObj.mastery || 0) + mGain;
+    let reqM = getRequiredArtMastery(aObj.level);
+    while (aObj.mastery >= reqM) {
+      aObj.mastery -= reqM;
       aObj.level += 1;
+      reqM = getRequiredArtMastery(aObj.level);
       recalcMaxVitals(false);
       addLog(`<span class="log-success">【招式精進】實戰印證之下，【${action.artName}】火候晉升至「${formatArtStage(aObj.level)}」！</span>`);
     }
@@ -2843,9 +2926,10 @@ function getTowerFloorInfo(floor) {
   const baseHp = Math.floor(75 + f * 9.5 + Math.pow(f, 1.12) * 1.4 + (isMilestone ? 180 + tierIndex * 45 : 0));
   const baseAtk = Math.floor(13 + f * 0.88 + Math.pow(f, 1.05) * 0.22 + (isMilestone ? 12 + tierIndex * 3 : 0));
   const baseDef = Math.floor(4 + f * 0.36 + (isMilestone ? 8 + tierIndex * 2 : 0));
-  const silverReward = Math.floor(18 + f * 2.2 + (isMilestone ? 120 + tierIndex * 35 : 0));
-  const fameReward = Math.floor(6 + f * 0.35 + (isMilestone ? 40 + tierIndex * 10 : 0));
-  const expReward = Math.floor(22 + f * 1.6 + (isMilestone ? 85 + tierIndex * 22 : 0));
+  // Balanced silver & fame curve (prevents runaway inflation while rewarding milestones)
+  const silverReward = Math.floor(6 + f * 0.45 + Math.floor(f / 25) * 3 + (isMilestone ? 45 + tierIndex * 12 : 0));
+  const fameReward = Math.floor(2 + Math.floor(f * 0.14) + (isMilestone ? 18 + tierIndex * 5 : 0));
+  const expReward = Math.floor(16 + f * 1.15 + (isMilestone ? 65 + tierIndex * 18 : 0));
 
   const guardians = [
     "鎮塔武僧", "藏劍守衛", "斷崖劍客", "碧血刀客", "玄冥護法",
@@ -3368,7 +3452,7 @@ function renderMainActions() {
   }
 
   const curFloor = Math.min(1000, Math.max(1, Number(state.towerFloor) || 1));
-  document.getElementById("action-prompt").innerText =
+  document.getElementById("action-prompt").innerHTML =
     `<strong>江湖風聲</strong>｜修神 ${state.stamina}/${state.maxStamina} ${getStaminaCountdownText()}｜通天塔第 ${curFloor}/1000 層`;
 
   const btnGrid = document.getElementById("action-buttons");
@@ -3415,10 +3499,16 @@ function renderMainActions() {
     const gain = Math.max(10, Math.floor(12 + state.stats.int * 0.7));
     gainExp(gain);
     state.arts.forEach(a => {
-      a.mastery += Math.max(8, Math.floor(10 + state.stats.int * 0.5));
-      if (a.mastery >= 100) {
-        a.mastery -= 100;
+      const info = MARTIAL_ARTS[a.name] || { diff: 1 };
+      const isFocus = (a.name === state.activeNeigong || a.name === state.activeWugong);
+      const diffFactor = Math.max(0.55, 1.15 - (info.diff || 1) * 0.06);
+      const baseGain = isFocus ? (14 + state.stats.int * 0.6) : (4 + state.stats.int * 0.2);
+      a.mastery = (a.mastery || 0) + Math.max(3, Math.floor(baseGain * diffFactor));
+      let reqM = getRequiredArtMastery(a.level);
+      while (a.mastery >= reqM) {
+        a.mastery -= reqM;
         a.level += 1;
+        reqM = getRequiredArtMastery(a.level);
         recalcMaxVitals(false);
         addLog(`<span class="log-success">【招式精進】你苦練不輟，【${a.name}】火候晉升至「${formatArtStage(a.level)}」！</span>`);
       }
@@ -3453,7 +3543,15 @@ function renderMainActions() {
   btnBoard.onclick = () => openQuestBoardModal();
   btnGrid.appendChild(btnBoard);
 
-  // 6. 拜師入宗／師門請益
+  // 6. 打聽江湖風聲（茶樓秘聞與動態傳聞）
+  const btnRumor = document.createElement("button");
+  btnRumor.type = "button";
+  btnRumor.className = "btn-scroll";
+  btnRumor.innerHTML = "📰 打聽<strong>江湖風聲</strong>";
+  btnRumor.onclick = () => openJianghuRumors();
+  btnGrid.appendChild(btnRumor);
+
+  // 7. 拜師入宗／師門請益
   const btnSect = document.createElement("button");
   btnSect.type = "button";
   btnSect.innerText = state.sectId ? "🏯 門派請益" : "⛩️ 拜師入宗";
